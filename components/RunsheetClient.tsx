@@ -108,9 +108,6 @@ export function RunsheetClient({ event }: { event: BeoEvent }) {
                 <span className="font-mono text-xs text-stone-300">
                   {event.beoNumber}
                 </span>
-                <span className="rounded border border-amber-400/50 bg-amber-500/20 px-2 py-0.5 font-mono text-xs font-semibold text-amber-200">
-                  VERSION {event.version}
-                </span>
                 <StatusBadge status={event.status} compact dark />
                 {(event.depositStatus === "held_stripe" ||
                   event.depositStatus === "held_demo") && (
@@ -156,7 +153,7 @@ export function RunsheetClient({ event }: { event: BeoEvent }) {
               <LiveQrCard
                 path={`/e/${event.slug}/pass`}
                 title="Live Event Pass QR"
-                subtitle={`Scan on phone for customized live v${event.version} pass`}
+                subtitle="Scan on phone for customized live pass"
                 size={96}
                 dark
                 filename={`${event.beoNumber}-live-pass-qr.png`}
@@ -169,7 +166,7 @@ export function RunsheetClient({ event }: { event: BeoEvent }) {
             <div className="flex items-center gap-2">
               <Sparkles className="h-4 w-4 shrink-0 text-amber-300" />
               <span>
-                <strong className="text-white">Latest update (v{event.version}):</strong>{" "}
+                <strong className="text-white">Latest update:</strong>{" "}
                 {event.lastChangeSummary}
               </span>
             </div>
@@ -217,7 +214,7 @@ export function RunsheetClient({ event }: { event: BeoEvent }) {
                     </p>
                     {a.changedInVersion === event.version && (
                       <span className="shrink-0 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800 uppercase">
-                        Updated v{event.version}
+                        Updated
                       </span>
                     )}
                   </div>
@@ -303,7 +300,7 @@ export function RunsheetClient({ event }: { event: BeoEvent }) {
                       <SeverityBadge severity={d.severity} />
                       {d.changedInVersion === event.version && (
                         <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800 uppercase">
-                          Updated v{event.version}
+                          Updated
                         </span>
                       )}
                     </div>
@@ -373,7 +370,7 @@ export function RunsheetClient({ event }: { event: BeoEvent }) {
                         </p>
                         {isUpdated && (
                           <span className="rounded border border-amber-300 bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-900 uppercase">
-                            Updated v{event.version}
+                            Updated
                           </span>
                         )}
                       </div>
@@ -448,7 +445,7 @@ export function RunsheetClient({ event }: { event: BeoEvent }) {
         </div>
 
         <footer className="border-t border-[#E7E5E4] pt-5 text-center text-xs text-stone-500">
-          {event.beoNumber} · Version {event.version} · Live Run-Sheet powered by TableSheet
+          {event.beoNumber} · Live Run-Sheet powered by TableSheet
         </footer>
       </main>
     </div>

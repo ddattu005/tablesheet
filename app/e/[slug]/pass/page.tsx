@@ -80,7 +80,7 @@ export default async function LiveEventPassPage({
 
             <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-200">
               <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
-              LIVE · v{event.version}
+              LIVE PASS
             </span>
           </div>
 
@@ -200,7 +200,7 @@ export default async function LiveEventPassPage({
           <div className="flex items-start gap-2 rounded-xl border border-amber-300/70 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-900">
             <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-700" />
             <span>
-              <strong>Latest (v{event.version}):</strong>{" "}
+              <strong>Latest update:</strong>{" "}
               {event.lastChangeSummary}
             </span>
           </div>

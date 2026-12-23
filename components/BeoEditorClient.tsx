@@ -206,7 +206,7 @@ export function BeoEditorClient({
       setEvent(data.event);
       setRevisions(data.revisions);
       setChangeSummary("");
-      setSavedNotice(`Saved & published v${data.event.version} to live portals.`);
+      setSavedNotice("Changes saved and published to live portals.");
       setTimeout(() => setSavedNotice(null), 4000);
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : "Could not save changes");
@@ -240,16 +240,13 @@ export function BeoEditorClient({
             <span className="font-mono text-xs font-semibold text-stone-500">
               {event.beoNumber}
             </span>
-            <span className="rounded border border-stone-200 bg-white px-2 py-0.5 font-mono text-xs font-medium text-stone-700">
-              v{event.version}
-            </span>
             <StatusBadge status={event.status} compact />
           </div>
           <h1 className="mt-2 font-display text-3xl font-medium tracking-tight text-[#141413]">
             {event.eventName || "Untitled Event"}
           </h1>
           <p className="mt-1 text-sm text-stone-600">
-            Changes you publish here update the live Client Portal and Kitchen Run-Sheet immediately and bump the version number.
+            Changes you publish here update the live Client Portal, Kitchen Run-Sheet, and Event Pass immediately.
           </p>
         </div>
 
@@ -1040,7 +1037,7 @@ export function BeoEditorClient({
                 <LiveQrCard
                   path={`/e/${event.slug}/pass`}
                   title="Live Event Pass QR"
-                  subtitle={`Scan on phone for bespoke live v${event.version} pass & kitchen allergies.`}
+                  subtitle="Scan on phone for the bespoke live event pass & kitchen allergies."
                   size={156}
                   filename={`${event.beoNumber}-live-pass-qr.png`}
                   showUrl
@@ -1062,7 +1059,7 @@ export function BeoEditorClient({
           <div className="rounded-xl border border-[#E7E5E4] bg-white p-5">
             <h3 className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-stone-500 uppercase">
               <History className="h-3.5 w-3.5" />
-              Live Version History
+              Activity History
             </h3>
             <div className="mt-4 space-y-4">
               {revisions.map((rev) => {
@@ -1084,9 +1081,6 @@ export function BeoEditorClient({
                     className="relative border-l-2 border-[#E7E5E4] pl-3.5"
                   >
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="font-mono text-[11px] font-semibold text-[#141413]">
-                        v{rev.version}
-                      </span>
                       <span
                         className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-medium ${badgeClass}`}
                       >
@@ -1140,7 +1134,7 @@ export function BeoEditorClient({
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1B4D3E] px-5 py-2.5 text-sm font-medium text-white shadow-xs transition hover:bg-[#153d31] disabled:opacity-60"
           >
             <Save className="h-4 w-4" />
-            {saving ? "Publishing..." : `Save & Publish v${event.version + 1}`}
+            {saving ? "Publishing..." : "Save & Publish"}
           </button>
         </div>
       </div>

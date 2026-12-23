@@ -290,9 +290,6 @@ export function DashboardClient({
                       <span className="font-mono text-xs font-semibold text-stone-500">
                         {ev.beoNumber}
                       </span>
-                      <span className="rounded border border-stone-200 bg-stone-50 px-1.5 py-0.5 font-mono text-[11px] font-medium text-stone-600">
-                        v{ev.version}
-                      </span>
                       <StatusBadge status={ev.status} compact />
                       {(ev.depositStatus === "held_stripe" ||
                         ev.depositStatus === "held_demo") && (
@@ -356,7 +353,7 @@ export function DashboardClient({
                     {ev.lastChangeSummary && (
                       <p className="mt-2.5 text-xs text-stone-500">
                         <span className="font-medium text-stone-700">
-                          Latest (v{ev.version}):
+                          Latest update:
                         </span>{" "}
                         {ev.lastChangeSummary}
                       </p>

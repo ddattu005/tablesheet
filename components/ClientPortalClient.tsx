@@ -269,10 +269,10 @@ export function ClientPortalClient({
         type: "success",
         text:
           action === "approve"
-            ? `Thank you, ${signerName.trim()}. Final BEO v${data.event.version} is now approved and locked for kitchen execution.`
+            ? `Thank you, ${signerName.trim()}. Final BEO is now approved and locked for kitchen execution.`
             : action === "request_changes"
-              ? `Your change notes have been logged on v${data.event.version}. Our events team will update and confirm shortly.`
-              : `Selections saved as v${data.event.version}.`,
+              ? "Your change notes have been logged. Our events team will update and confirm shortly."
+              : "Selections saved.",
       });
     } catch (err) {
       setFeedback({
@@ -303,9 +303,6 @@ export function ClientPortalClient({
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <span className="rounded border border-stone-200 bg-stone-50 px-2 py-0.5 font-mono text-xs text-stone-600">
-              v{event.version}
-            </span>
             <StatusBadge status={event.status} compact />
           </div>
         </div>
@@ -360,7 +357,7 @@ export function ClientPortalClient({
                         minute: "2-digit",
                       })}`
                     : ""}
-                  . Our kitchen and banquet teams are preparing from v{event.version}.
+                  . Our kitchen and banquet teams are preparing from this confirmed sheet.
                 </p>
               </div>
             </div>
