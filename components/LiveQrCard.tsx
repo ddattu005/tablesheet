@@ -115,7 +115,7 @@ export function LiveQrCard({
         <button
           type="button"
           onClick={handleDownload}
-          className={`no-print mt-2 inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[10px] font-medium transition ${
+          className={`no-print mt-2 inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2.5 py-1 text-[10px] font-medium transition ${
             dark
               ? "bg-white/15 text-white hover:bg-white/25"
               : "border border-black/[0.08] bg-white text-stone-700 hover:bg-stone-50"

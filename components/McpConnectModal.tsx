@@ -3,27 +3,27 @@
 import { useEffect, useState } from "react";
 import { Check, Copy, Plug, X, Terminal, ArrowRight } from "lucide-react";
 
-const DEMO_PROMPT = `Create a live Banquet Event Order in TableSheet from this messy client email thread:
+const DEMO_PROMPT = `Create a live Banquet Event Order in TableSheet from this client email thread:
 
-From: Elena Morales <elena@northstarlabs.example>
-Subject: Q1 Leadership Dinner — Jan 16, 2027
+From: Rohan Deshmukh <rohan@deccanfintech.example>
+Subject: Deccan FinTech Annual Leadership Gala — Feb 12, 2027
 
-Hi! Locking in the Private Conservatory in Hyderabad for ~150 guests (5:30 PM cocktails, 6:30 PM speeches, 7:00 PM plated dinner, wrapping by 10:30 PM).
+Hi! Locking in the Private Conservatory in Hyderabad for ~120 guests (6:00 PM cocktails, 7:00 PM keynote, 7:30 PM plated dinner, wrapping by 10:30 PM).
 Currency: INR (Indian Rupees).
-Setup: 15 rounds of 10 + west stage with 1 podium mic, 2 wireless handhelds, and slide deck projector.
+Setup: 12 rounds of 10 + west stage with 1 podium mic, 2 wireless handhelds, and slide deck projector.
 Menu options to let us pick:
-- 3-Course Autumn Tasting (₹2,800/guest, selected)
+- 3-Course Seasonal Tasting (₹2,800/guest, selected)
 - 4-Course Chef Reserve Upgrade (₹3,800/guest, optional)
 - Craft Cocktails & Reserve Wine Bar (₹1,800/guest, selected)
 - Zero-Proof Botanical Pairing (₹900/guest, optional)
 - Late-Night Espresso & Tartlets (₹500/guest, optional)
 
 Dietary notes from RSVP sheet so far:
-- 2 severe peanut allergies (anaphylactic — Table 2 & Table 8)
+- 2 severe peanut allergies (anaphylactic — Table 2 & Table 6)
 - 4 celiac / strict gluten-free guests
-- 14 vegan guests
+- 12 vegan guests
 
-Also lay out the room as 15 round tables of 10, a stage on the west wall, a bar and an AV booth, and flag the peanut-allergy tables.
+Also lay out the room as 12 round tables of 10, a stage on the west wall, a bar and an AV booth, and flag the peanut-allergy tables.
 
 Please return the live Client Portal link and Kitchen Run-Sheet link!`;
 
