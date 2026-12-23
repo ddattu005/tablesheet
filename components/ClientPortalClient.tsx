@@ -449,7 +449,12 @@ export function ClientPortalClient({
           </p>
 
           <div className="mt-5 space-y-6">
-            {(["food", "beverage", "addon"] as MenuCategory[]).map((cat) => {
+            {event.menuOptions.length === 0 ? (
+              <p className="rounded-xl border border-dashed border-black/[0.12] bg-[#FAF8F4] p-5 text-center text-xs text-stone-600">
+                Menu packages and per-guest pricing are pending confirmation from the venue team.
+              </p>
+            ) : (
+            (["food", "beverage", "addon"] as MenuCategory[]).map((cat) => {
               const items = event.menuOptions.filter((m) => m.category === cat);
               if (items.length === 0) return null;
               return (
@@ -517,7 +522,8 @@ export function ClientPortalClient({
                   </div>
                 </div>
               );
-            })}
+            })
+            )}
           </div>
 
           {/* Live Summary */}
@@ -728,7 +734,12 @@ export function ClientPortalClient({
             </p>
           )}
           <div className="mt-4 divide-y divide-black/[0.06]">
-            {event.timelineItems.map((item) => (
+            {event.timelineItems.length === 0 ? (
+              <p className="rounded-xl border border-dashed border-black/[0.12] bg-[#FAF8F4] p-5 text-center text-xs text-stone-600">
+                Run-of-show timings will be finalized with your coordinator.
+              </p>
+            ) : (
+            event.timelineItems.map((item) => (
               <div
                 key={item.id}
                 className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:gap-4"
@@ -746,7 +757,8 @@ export function ClientPortalClient({
                 </div>
                 <OwnerPill owner={item.owner} />
               </div>
-            ))}
+            ))
+            )}
           </div>
         </section>
 

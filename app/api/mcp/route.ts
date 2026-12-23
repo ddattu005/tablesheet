@@ -78,12 +78,16 @@ function buildHandler(baseUrl: string) {
             .optional()
             .describe("Venue name (defaults to The Conservatory House)"),
           eventName: z.string().min(1).describe("Event title"),
-          clientName: z.string().min(1).describe("Primary client contact name"),
+          clientName: z
+            .string()
+            .optional()
+            .describe("Primary client contact name (defaults to 'Client TBC' if omitted)"),
           clientCompany: z.string().optional().describe("Client organization"),
           clientEmail: z.string().optional().describe("Client email address"),
           eventDate: z
             .string()
-            .describe("Event date in YYYY-MM-DD format"),
+            .optional()
+            .describe("Event date in YYYY-MM-DD format (defaults to 14 days from today if omitted)"),
           startTime: z
             .string()
             .optional()
@@ -92,7 +96,10 @@ function buildHandler(baseUrl: string) {
             .string()
             .optional()
             .describe("End time in 24h HH:MM format (e.g. 22:00)"),
-          roomName: z.string().min(1).describe("Room or private dining space"),
+          roomName: z
+            .string()
+            .optional()
+            .describe("Room or private dining space (defaults to 'Main Dining Room' if omitted)"),
           roomSetup: z
             .string()
             .optional()
@@ -105,7 +112,8 @@ function buildHandler(baseUrl: string) {
             .number()
             .int()
             .positive()
-            .describe("Expected guest headcount"),
+            .optional()
+            .describe("Expected guest headcount (defaults to 50 if omitted)"),
           guaranteedGuests: z
             .number()
             .int()
@@ -178,9 +186,16 @@ function buildHandler(baseUrl: string) {
         }),
       },
       async (input) => {
+        const defaultDate = new Date(Date.now() + 14 * 86400_000)
+          .toISOString()
+          .slice(0, 10);
         const created = await createEvent(
           {
             ...input,
+            clientName: input.clientName?.trim() || "Client TBC",
+            eventDate: input.eventDate?.trim() || defaultDate,
+            roomName: input.roomName?.trim() || "Main Dining Room",
+            expectedGuests: input.expectedGuests ?? 50,
             status: "awaiting_client",
           },
           "claude_mcp",
