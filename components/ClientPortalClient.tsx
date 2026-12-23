@@ -346,7 +346,10 @@ export function ClientPortalClient({
                 <p className="font-semibold">
                   Final BEO Approved &amp; Locked
                 </p>
-                <p className="mt-0.5 text-xs text-[#1B4D3E]/90">
+                <p
+                  suppressHydrationWarning
+                  className="mt-0.5 text-xs text-[#1B4D3E]/90"
+                >
                   Signed off by <strong>{event.approvedBy}</strong>
                   {event.approvedAt
                     ? ` on ${new Date(event.approvedAt).toLocaleString("en-US", {
@@ -527,7 +530,7 @@ export function ClientPortalClient({
               </div>
             </div>
             {layout.rentalLines.length > 0 && (
-              <div className="mt-3 grid grid-cols-1 gap-1.5 border-t border-[#E7E5E4] pt-3 text-xs sm:grid-cols-2">
+              <div className="mt-3 grid grid-cols-1 gap-x-8 gap-y-2 border-t border-[#E7E5E4] pt-3 text-xs sm:grid-cols-2">
                 {layout.rentalLines.map((line) => (
                   <div
                     key={line.key}
@@ -816,7 +819,10 @@ export function ClientPortalClient({
                         ? "Stripe"
                         : "Stripe Test Mode"}
                     </p>
-                    <p className="mt-0.5 font-mono text-[11px] text-[#1B4D3E]/85">
+                    <p
+                      suppressHydrationWarning
+                      className="mt-0.5 font-mono text-[11px] text-[#1B4D3E]/85"
+                    >
                       Ref: {event.depositReference}
                       {event.depositPaidAt
                         ? ` · ${new Date(event.depositPaidAt).toLocaleString("en-US", {

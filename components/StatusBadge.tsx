@@ -32,14 +32,43 @@ const STATUS_META: Record<
   },
 };
 
+const STATUS_META_DARK: Record<
+  BeoStatus,
+  { label: string; className: string; dot: string }
+> = {
+  draft: {
+    label: "Draft",
+    className: "bg-white/10 text-stone-200 border-white/20",
+    dot: "bg-stone-300",
+  },
+  awaiting_client: {
+    label: "Awaiting Client",
+    className: "bg-amber-500/20 text-amber-200 border-amber-400/40",
+    dot: "bg-amber-400",
+  },
+  changes_requested: {
+    label: "Changes Requested",
+    className: "bg-orange-500/20 text-orange-200 border-orange-400/40",
+    dot: "bg-orange-400",
+  },
+  approved_locked: {
+    label: "Approved & Locked",
+    className: "bg-emerald-500/20 text-emerald-200 border-emerald-400/40",
+    dot: "bg-emerald-400",
+  },
+};
+
 export function StatusBadge({
   status,
   compact = false,
+  dark = false,
 }: {
   status: BeoStatus;
   compact?: boolean;
+  dark?: boolean;
 }) {
-  const meta = STATUS_META[status] || STATUS_META.draft;
+  const palette = dark ? STATUS_META_DARK : STATUS_META;
+  const meta = palette[status] || palette.draft;
   const Icon =
     status === "approved_locked"
       ? CheckCircle2

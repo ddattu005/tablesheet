@@ -76,6 +76,12 @@ export function RunsheetClient({ event }: { event: BeoEvent }) {
             </Link>
             <div className="flex items-center gap-2">
               <Link
+                href={`/e/${event.slug}/pass`}
+                className="rounded-lg border border-emerald-400/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-medium text-emerald-200 hover:bg-emerald-500/25"
+              >
+                Live Pass
+              </Link>
+              <Link
                 href={`/e/${event.slug}`}
                 className="rounded-lg border border-stone-700 px-3 py-1.5 text-xs font-medium text-stone-200 hover:bg-stone-800"
               >
@@ -105,7 +111,7 @@ export function RunsheetClient({ event }: { event: BeoEvent }) {
                 <span className="rounded border border-amber-400/50 bg-amber-500/20 px-2 py-0.5 font-mono text-xs font-semibold text-amber-200">
                   VERSION {event.version}
                 </span>
-                <StatusBadge status={event.status} compact />
+                <StatusBadge status={event.status} compact dark />
                 {(event.depositStatus === "held_stripe" ||
                   event.depositStatus === "held_demo") && (
                   <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/40 bg-emerald-500/20 px-2 py-0.5 text-[11px] font-medium text-emerald-200">
@@ -148,12 +154,12 @@ export function RunsheetClient({ event }: { event: BeoEvent }) {
               </div>
 
               <LiveQrCard
-                path={`/e/${event.slug}/runsheet`}
-                title="Live Pass QR"
-                subtitle={`Print once · scan for live v${event.version} allergies`}
+                path={`/e/${event.slug}/pass`}
+                title="Live Event Pass QR"
+                subtitle={`Scan on phone for customized live v${event.version} pass`}
                 size={96}
                 dark
-                filename={`${event.beoNumber}-kitchen-pass-qr.png`}
+                filename={`${event.beoNumber}-live-pass-qr.png`}
               />
             </div>
           </div>
@@ -167,7 +173,10 @@ export function RunsheetClient({ event }: { event: BeoEvent }) {
                 {event.lastChangeSummary}
               </span>
             </div>
-            <span className="font-mono text-[11px] text-amber-200">
+            <span
+              suppressHydrationWarning
+              className="font-mono text-[11px] text-amber-200"
+            >
               {new Date(event.updatedAt).toLocaleString("en-US", {
                 month: "short",
                 day: "numeric",

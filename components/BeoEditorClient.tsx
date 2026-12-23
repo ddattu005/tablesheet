@@ -1038,11 +1038,11 @@ export function BeoEditorClient({
             <div className="mt-3">
               {qrView === "kitchen" ? (
                 <LiveQrCard
-                  path={`/e/${event.slug}/runsheet`}
-                  title="Kitchen Pass Live QR"
-                  subtitle={`Print once · never stale. Scan to view live v${event.version} allergies & cues.`}
+                  path={`/e/${event.slug}/pass`}
+                  title="Live Event Pass QR"
+                  subtitle={`Scan on phone for bespoke live v${event.version} pass & kitchen allergies.`}
                   size={156}
-                  filename={`${event.beoNumber}-kitchen-qr.png`}
+                  filename={`${event.beoNumber}-live-pass-qr.png`}
                   showUrl
                 />
               ) : (
@@ -1097,7 +1097,10 @@ export function BeoEditorClient({
                     <p className="mt-1 text-xs leading-relaxed text-stone-600">
                       {rev.summary}
                     </p>
-                    <p className="mt-0.5 text-[10px] text-stone-400">
+                    <p
+                      suppressHydrationWarning
+                      className="mt-0.5 text-[10px] text-stone-400"
+                    >
                       {new Date(rev.createdAt).toLocaleString("en-US", {
                         month: "short",
                         day: "numeric",
