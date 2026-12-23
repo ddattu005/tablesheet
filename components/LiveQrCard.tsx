@@ -63,8 +63,8 @@ export function LiveQrCard({
     <div
       className={`print-break-inside-avoid flex flex-col items-center rounded-xl border p-3 text-center ${
         dark
-          ? "border-white/15 bg-white/10 text-white"
-          : "border-[#E7E5E4] bg-[#FAF9F7] text-[#141413]"
+          ? "border-white/[0.12] bg-white/10 text-white"
+          : "border-black/[0.08] bg-[#FAF9F7] text-[#141413]"
       }`}
     >
       <div
@@ -118,7 +118,7 @@ export function LiveQrCard({
           className={`no-print mt-2 inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[10px] font-medium transition ${
             dark
               ? "bg-white/15 text-white hover:bg-white/25"
-              : "border border-[#E7E5E4] bg-white text-stone-700 hover:bg-stone-50"
+              : "border border-black/[0.08] bg-white text-stone-700 hover:bg-stone-50"
           }`}
         >
           <Download className="h-3 w-3" />

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Check, Copy, Plug, Sparkles, X, Terminal, ArrowRight } from "lucide-react";
+import { Check, Copy, Plug, X, Terminal, ArrowRight } from "lucide-react";
 
 const DEMO_PROMPT = `Create a live Banquet Event Order in TableSheet from this messy client email thread:
 
@@ -94,10 +94,10 @@ export function McpConnectModal({
       onClick={onClose}
     >
       <div
-        className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#E7E5E4] bg-white shadow-2xl"
+        className="max-h-[90dvh] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-2xl border border-black/[0.08] bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between border-b border-[#E7E5E4] px-6 py-5">
+        <div className="flex items-start justify-between border-b border-black/[0.08] px-6 py-5">
           <div className="flex items-start gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1B4D3E]/10 text-[#1B4D3E]">
               <Plug className="h-5 w-5" />
@@ -185,9 +185,8 @@ export function McpConnectModal({
           {/* Sample Prompt */}
           <div>
             <div className="flex items-center justify-between">
-              <label className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-stone-500 uppercase">
-                <Sparkles className="h-3.5 w-3.5 text-amber-700" />
-                Ready-to-Paste Demo Prompt
+              <label className="text-xs font-semibold text-stone-600">
+                Ready-to-paste demo prompt
               </label>
               <button
                 onClick={() => copy(DEMO_PROMPT, "prompt")}

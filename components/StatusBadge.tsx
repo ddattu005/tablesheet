@@ -12,21 +12,21 @@ const STATUS_META: Record<
 > = {
   draft: {
     label: "Draft",
-    className: "bg-stone-100 text-stone-700 border-stone-200",
+    className: "bg-black/[0.04] text-stone-700 border-black/[0.08]",
     dot: "bg-stone-400",
   },
   awaiting_client: {
-    label: "Awaiting Client",
-    className: "bg-amber-50 text-amber-800 border-amber-200",
+    label: "Awaiting client",
+    className: "bg-amber-500/[0.09] text-amber-900 border-amber-600/20",
     dot: "bg-amber-500",
   },
   changes_requested: {
-    label: "Changes Requested",
-    className: "bg-orange-50 text-orange-800 border-orange-200",
+    label: "Changes requested",
+    className: "bg-orange-500/[0.09] text-orange-900 border-orange-600/20",
     dot: "bg-orange-500",
   },
   approved_locked: {
-    label: "Approved & Locked",
+    label: "Approved & locked",
     className: "bg-[#1B4D3E]/10 text-[#1B4D3E] border-[#1B4D3E]/25",
     dot: "bg-[#1B4D3E]",
   },
@@ -38,22 +38,22 @@ const STATUS_META_DARK: Record<
 > = {
   draft: {
     label: "Draft",
-    className: "bg-white/10 text-stone-200 border-white/20",
+    className: "bg-white/[0.08] text-stone-200 border-white/[0.14]",
     dot: "bg-stone-300",
   },
   awaiting_client: {
-    label: "Awaiting Client",
-    className: "bg-amber-500/20 text-amber-200 border-amber-400/40",
+    label: "Awaiting client",
+    className: "bg-amber-500/20 text-amber-200 border-amber-400/35",
     dot: "bg-amber-400",
   },
   changes_requested: {
-    label: "Changes Requested",
-    className: "bg-orange-500/20 text-orange-200 border-orange-400/40",
+    label: "Changes requested",
+    className: "bg-orange-500/20 text-orange-200 border-orange-400/35",
     dot: "bg-orange-400",
   },
   approved_locked: {
-    label: "Approved & Locked",
-    className: "bg-emerald-500/20 text-emerald-200 border-emerald-400/40",
+    label: "Approved & locked",
+    className: "bg-emerald-500/20 text-emerald-200 border-emerald-400/35",
     dot: "bg-emerald-400",
   },
 };
@@ -95,16 +95,16 @@ const SEVERITY_META: Record<
   { label: string; className: string }
 > = {
   allergy_severe: {
-    label: "Severe Allergy",
+    label: "Severe allergy",
     className: "bg-[#B91C1C]/10 text-[#B91C1C] border-[#B91C1C]/25",
   },
   intolerance: {
     label: "Intolerance",
-    className: "bg-amber-50 text-amber-800 border-amber-200",
+    className: "bg-amber-500/[0.09] text-amber-900 border-amber-600/20",
   },
   preference: {
     label: "Preference",
-    className: "bg-stone-100 text-stone-700 border-stone-200",
+    className: "bg-black/[0.04] text-stone-700 border-black/[0.08]",
   },
 };
 
@@ -119,39 +119,19 @@ export function SeverityBadge({ severity }: { severity: DietarySeverity }) {
   );
 }
 
-const OWNER_META: Record<
-  TimelineOwner,
-  { label: string; className: string }
-> = {
-  kitchen: {
-    label: "Kitchen",
-    className: "bg-stone-900 text-white",
-  },
-  banquet: {
-    label: "Banquet",
-    className: "bg-[#1B4D3E] text-white",
-  },
-  bar: {
-    label: "Bar",
-    className: "bg-amber-800 text-white",
-  },
-  av: {
-    label: "AV",
-    className: "bg-slate-700 text-white",
-  },
-  vendor: {
-    label: "Vendor",
-    className: "bg-stone-200 text-stone-800",
-  },
+const OWNER_LABELS: Record<TimelineOwner, string> = {
+  kitchen: "Kitchen",
+  banquet: "Banquet",
+  bar: "Bar",
+  av: "AV",
+  vendor: "Vendor",
 };
 
 export function OwnerPill({ owner }: { owner: TimelineOwner }) {
-  const meta = OWNER_META[owner] || OWNER_META.banquet;
+  const label = OWNER_LABELS[owner] || "Banquet";
   return (
-    <span
-      className={`inline-flex items-center rounded px-2 py-0.5 text-[11px] font-semibold tracking-wide uppercase ${meta.className}`}
-    >
-      {meta.label}
+    <span className="inline-flex items-center rounded-md border border-black/[0.07] bg-black/[0.04] px-2 py-0.5 text-[11px] font-medium text-stone-700">
+      {label}
     </span>
   );
 }

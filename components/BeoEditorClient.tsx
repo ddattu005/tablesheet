@@ -234,7 +234,7 @@ export function BeoEditorClient({
   return (
     <main className="mx-auto max-w-7xl px-4 py-8 pb-28 sm:px-6 lg:px-8">
       {/* Top heading */}
-      <div className="flex flex-col gap-4 border-b border-[#E7E5E4] pb-6 md:flex-row md:items-end md:justify-between">
+      <div className="flex flex-col gap-4 border-b border-black/[0.08] pb-6 md:flex-row md:items-end md:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-mono text-xs font-semibold text-stone-500">
@@ -242,8 +242,8 @@ export function BeoEditorClient({
             </span>
             <StatusBadge status={event.status} compact />
           </div>
-          <h1 className="mt-2 font-display text-3xl font-medium tracking-tight text-[#141413]">
-            {event.eventName || "Untitled Event"}
+          <h1 className="mt-2 font-display text-4xl leading-[1.06] font-medium tracking-[-0.02em] text-[#141413]">
+            {event.eventName || "Untitled event"}
           </h1>
           <p className="mt-1 text-sm text-stone-600">
             Changes you publish here update the live Client Portal, Kitchen Run-Sheet, and Event Pass immediately.
@@ -253,14 +253,14 @@ export function BeoEditorClient({
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href={`/e/${event.slug}`}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E7E5E4] bg-white px-3.5 py-2 text-xs font-medium text-stone-800 hover:bg-stone-50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-black/[0.08] bg-white px-3.5 py-2 text-xs font-medium text-stone-800 hover:bg-stone-50"
           >
             <ExternalLink className="h-3.5 w-3.5" />
             Open Client Portal
           </Link>
           <Link
             href={`/e/${event.slug}/runsheet`}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E7E5E4] bg-white px-3.5 py-2 text-xs font-medium text-stone-800 hover:bg-stone-50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-black/[0.08] bg-white px-3.5 py-2 text-xs font-medium text-stone-800 hover:bg-stone-50"
           >
             <ChefHat className="h-3.5 w-3.5" />
             Open Kitchen Sheet
@@ -284,7 +284,7 @@ export function BeoEditorClient({
         {/* Left Main Editor */}
         <div className="space-y-6 lg:col-span-8">
           {/* Event Details */}
-          <section className="rounded-xl border border-[#E7E5E4] bg-white p-5 sm:p-6">
+          <section className="rounded-xl border border-black/[0.08] bg-white p-5 sm:p-6">
             <h2 className="font-display text-xl font-medium text-[#141413]">
               Event &amp; Guest Details
             </h2>
@@ -296,7 +296,7 @@ export function BeoEditorClient({
                 <input
                   value={event.eventName}
                   onChange={(e) => updateField("eventName", e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#E7E5E4] px-3 py-2 text-sm focus:border-[#1B4D3E] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-black/[0.08] px-3 py-2 text-sm focus:border-[#1B4D3E] focus:outline-none"
                 />
               </div>
               <div>
@@ -306,7 +306,7 @@ export function BeoEditorClient({
                 <input
                   value={event.clientName}
                   onChange={(e) => updateField("clientName", e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#E7E5E4] px-3 py-2 text-sm focus:border-[#1B4D3E] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-black/[0.08] px-3 py-2 text-sm focus:border-[#1B4D3E] focus:outline-none"
                 />
               </div>
               <div>
@@ -316,7 +316,7 @@ export function BeoEditorClient({
                 <input
                   value={event.clientCompany}
                   onChange={(e) => updateField("clientCompany", e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#E7E5E4] px-3 py-2 text-sm focus:border-[#1B4D3E] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-black/[0.08] px-3 py-2 text-sm focus:border-[#1B4D3E] focus:outline-none"
                 />
               </div>
               <div>
@@ -327,7 +327,7 @@ export function BeoEditorClient({
                   type="date"
                   value={event.eventDate}
                   onChange={(e) => updateField("eventDate", e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#E7E5E4] px-3 py-2 text-sm focus:border-[#1B4D3E] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-black/[0.08] px-3 py-2 text-sm focus:border-[#1B4D3E] focus:outline-none"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
@@ -339,7 +339,7 @@ export function BeoEditorClient({
                     type="time"
                     value={event.startTime}
                     onChange={(e) => updateField("startTime", e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[#E7E5E4] px-3 py-2 text-sm tabular-nums focus:border-[#1B4D3E] focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-black/[0.08] px-3 py-2 text-sm tabular-nums focus:border-[#1B4D3E] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -350,7 +350,7 @@ export function BeoEditorClient({
                     type="time"
                     value={event.endTime}
                     onChange={(e) => updateField("endTime", e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[#E7E5E4] px-3 py-2 text-sm tabular-nums focus:border-[#1B4D3E] focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-black/[0.08] px-3 py-2 text-sm tabular-nums focus:border-[#1B4D3E] focus:outline-none"
                   />
                 </div>
               </div>
@@ -361,7 +361,7 @@ export function BeoEditorClient({
                 <input
                   value={event.roomName}
                   onChange={(e) => updateField("roomName", e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#E7E5E4] px-3 py-2 text-sm focus:border-[#1B4D3E] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-black/[0.08] px-3 py-2 text-sm focus:border-[#1B4D3E] focus:outline-none"
                 />
               </div>
               <div>
@@ -373,7 +373,7 @@ export function BeoEditorClient({
                   onChange={(e) =>
                     updateField("status", e.target.value as BeoEvent["status"])
                   }
-                  className="mt-1 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 py-2 text-sm focus:border-[#1B4D3E] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-black/[0.08] bg-white px-3 py-2 text-sm focus:border-[#1B4D3E] focus:outline-none"
                 >
                   <option value="draft">Draft (internal only)</option>
                   <option value="awaiting_client">Awaiting Client Approval</option>
@@ -388,7 +388,7 @@ export function BeoEditorClient({
                 <select
                   value={event.currency}
                   onChange={(e) => updateField("currency", e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 py-2 text-sm focus:border-[#1B4D3E] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-black/[0.08] bg-white px-3 py-2 text-sm focus:border-[#1B4D3E] focus:outline-none"
                 >
                   {SUPPORTED_CURRENCIES.map((cur) => (
                     <option key={cur} value={cur}>
@@ -406,7 +406,7 @@ export function BeoEditorClient({
                   onChange={(e) =>
                     updateField("depositPercent", Number(e.target.value))
                   }
-                  className="mt-1 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 py-2 text-sm focus:border-[#1B4D3E] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-black/[0.08] bg-white px-3 py-2 text-sm focus:border-[#1B4D3E] focus:outline-none"
                 >
                   <option value={0}>No deposit required (0%)</option>
                   <option value={25}>25% room deposit hold</option>
@@ -424,7 +424,7 @@ export function BeoEditorClient({
                   onChange={(e) =>
                     updateField("expectedGuests", Number(e.target.value))
                   }
-                  className="mt-1 w-full rounded-lg border border-[#E7E5E4] px-3 py-2 text-sm tabular-nums focus:border-[#1B4D3E] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-black/[0.08] px-3 py-2 text-sm tabular-nums focus:border-[#1B4D3E] focus:outline-none"
                 />
               </div>
               <div>
@@ -442,7 +442,7 @@ export function BeoEditorClient({
                     )
                   }
                   placeholder={`Defaults to ${event.expectedGuests}`}
-                  className="mt-1 w-full rounded-lg border border-[#E7E5E4] px-3 py-2 text-sm tabular-nums focus:border-[#1B4D3E] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-black/[0.08] px-3 py-2 text-sm tabular-nums focus:border-[#1B4D3E] focus:outline-none"
                 />
               </div>
               <div className="sm:col-span-2">
@@ -453,7 +453,7 @@ export function BeoEditorClient({
                   rows={2}
                   value={event.roomSetup}
                   onChange={(e) => updateField("roomSetup", e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#E7E5E4] px-3 py-2 text-sm focus:border-[#1B4D3E] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-black/[0.08] px-3 py-2 text-sm focus:border-[#1B4D3E] focus:outline-none"
                 />
               </div>
               <div className="sm:col-span-2">
@@ -464,14 +464,14 @@ export function BeoEditorClient({
                   rows={2}
                   value={event.avNotes}
                   onChange={(e) => updateField("avNotes", e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#E7E5E4] px-3 py-2 text-sm focus:border-[#1B4D3E] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-black/[0.08] px-3 py-2 text-sm focus:border-[#1B4D3E] focus:outline-none"
                 />
               </div>
             </div>
           </section>
 
           {/* Room Layout — Floor Plan */}
-          <section className="rounded-xl border border-[#E7E5E4] bg-white p-5 sm:p-6">
+          <section className="rounded-xl border border-black/[0.08] bg-white p-5 sm:p-6">
             <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
               <div>
                 <h2 className="font-display text-xl font-medium text-[#141413]">
@@ -491,7 +491,7 @@ export function BeoEditorClient({
           </section>
 
           {/* Menu & Bar Packages */}
-          <section className="rounded-xl border border-[#E7E5E4] bg-white p-5 sm:p-6">
+          <section className="rounded-xl border border-black/[0.08] bg-white p-5 sm:p-6">
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="font-display text-xl font-medium text-[#141413]">
@@ -504,7 +504,7 @@ export function BeoEditorClient({
               <button
                 type="button"
                 onClick={addMenuOption}
-                className="inline-flex items-center gap-1 rounded-lg border border-[#E7E5E4] bg-stone-50 px-3 py-1.5 text-xs font-medium text-[#141413] hover:bg-stone-100"
+                className="inline-flex items-center gap-1 rounded-lg border border-black/[0.08] bg-stone-50 px-3 py-1.5 text-xs font-medium text-[#141413] hover:bg-stone-100"
               >
                 <Plus className="h-3.5 w-3.5" />
                 Add Option
@@ -518,7 +518,7 @@ export function BeoEditorClient({
                   className={`rounded-xl border p-3.5 transition ${
                     opt.selected
                       ? "border-[#1B4D3E]/35 bg-[#1B4D3E]/[0.03]"
-                      : "border-[#E7E5E4] bg-white"
+                      : "border-black/[0.08] bg-white"
                   }`}
                 >
                   <div className="flex flex-wrap items-start gap-3">
@@ -541,7 +541,7 @@ export function BeoEditorClient({
                           updateMenuOption(opt.id, { name: e.target.value })
                         }
                         placeholder="Package name"
-                        className="rounded-lg border border-[#E7E5E4] bg-white px-2.5 py-1.5 text-sm font-medium sm:col-span-6 focus:border-[#1B4D3E] focus:outline-none"
+                        className="rounded-lg border border-black/[0.08] bg-white px-2.5 py-1.5 text-sm font-medium sm:col-span-6 focus:border-[#1B4D3E] focus:outline-none"
                       />
                       <select
                         value={opt.category}
@@ -550,7 +550,7 @@ export function BeoEditorClient({
                             category: e.target.value as MenuCategory,
                           })
                         }
-                        className="rounded-lg border border-[#E7E5E4] bg-white px-2 py-1.5 text-xs sm:col-span-3 focus:border-[#1B4D3E] focus:outline-none"
+                        className="rounded-lg border border-black/[0.08] bg-white px-2 py-1.5 text-xs sm:col-span-3 focus:border-[#1B4D3E] focus:outline-none"
                       >
                         <option value="food">Food</option>
                         <option value="beverage">Beverage</option>
@@ -567,7 +567,7 @@ export function BeoEditorClient({
                               pricePerGuest: Number(e.target.value) || 0,
                             })
                           }
-                          className="w-full rounded-lg border border-[#E7E5E4] bg-white px-2.5 py-1.5 pr-12 text-sm tabular-nums focus:border-[#1B4D3E] focus:outline-none"
+                          className="w-full rounded-lg border border-black/[0.08] bg-white px-2.5 py-1.5 pr-12 text-sm tabular-nums focus:border-[#1B4D3E] focus:outline-none"
                         />
                         <span className="pointer-events-none absolute top-1/2 right-2.5 -translate-y-1/2 text-[11px] text-stone-400">
                           /guest
@@ -581,7 +581,7 @@ export function BeoEditorClient({
                           })
                         }
                         placeholder="Short menu description"
-                        className="rounded-lg border border-[#E7E5E4] bg-white px-2.5 py-1.5 text-xs text-stone-600 sm:col-span-12 focus:border-[#1B4D3E] focus:outline-none"
+                        className="rounded-lg border border-black/[0.08] bg-white px-2.5 py-1.5 text-xs text-stone-600 sm:col-span-12 focus:border-[#1B4D3E] focus:outline-none"
                       />
                     </div>
                     <button
@@ -599,7 +599,7 @@ export function BeoEditorClient({
           </section>
 
           {/* Dietary & Allergies */}
-          <section className="rounded-xl border border-[#E7E5E4] bg-white p-5 sm:p-6">
+          <section className="rounded-xl border border-black/[0.08] bg-white p-5 sm:p-6">
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="font-display text-xl font-medium text-[#141413]">
@@ -612,7 +612,7 @@ export function BeoEditorClient({
               <button
                 type="button"
                 onClick={addDietary}
-                className="inline-flex items-center gap-1 rounded-lg border border-[#E7E5E4] bg-stone-50 px-3 py-1.5 text-xs font-medium text-[#141413] hover:bg-stone-100"
+                className="inline-flex items-center gap-1 rounded-lg border border-black/[0.08] bg-stone-50 px-3 py-1.5 text-xs font-medium text-[#141413] hover:bg-stone-100"
               >
                 <Plus className="h-3.5 w-3.5" />
                 Add Entry
@@ -621,7 +621,7 @@ export function BeoEditorClient({
 
             <div className="mt-4 space-y-3">
               {event.dietaryEntries.length === 0 ? (
-                <p className="rounded-lg border border-dashed border-[#E7E5E4] p-4 text-center text-xs text-stone-500">
+                <p className="rounded-lg border border-dashed border-black/[0.08] p-4 text-center text-xs text-stone-500">
                   No dietary restrictions recorded yet.
                 </p>
               ) : (
@@ -631,7 +631,7 @@ export function BeoEditorClient({
                     className={`rounded-xl border p-3.5 ${
                       d.severity === "allergy_severe"
                         ? "border-[#B91C1C]/30 bg-[#B91C1C]/[0.03]"
-                        : "border-[#E7E5E4] bg-white"
+                        : "border-black/[0.08] bg-white"
                     }`}
                   >
                     <div className="flex items-start gap-2">
@@ -642,7 +642,7 @@ export function BeoEditorClient({
                             updateDietary(d.id, { restriction: e.target.value })
                           }
                           placeholder="e.g., Severe Tree Nut Allergy"
-                          className="rounded-lg border border-[#E7E5E4] bg-white px-2.5 py-1.5 text-sm font-medium sm:col-span-5 focus:border-[#1B4D3E] focus:outline-none"
+                          className="rounded-lg border border-black/[0.08] bg-white px-2.5 py-1.5 text-sm font-medium sm:col-span-5 focus:border-[#1B4D3E] focus:outline-none"
                         />
                         <select
                           value={d.severity}
@@ -651,7 +651,7 @@ export function BeoEditorClient({
                               severity: e.target.value as DietarySeverity,
                             })
                           }
-                          className="rounded-lg border border-[#E7E5E4] bg-white px-2 py-1.5 text-xs sm:col-span-3 focus:border-[#1B4D3E] focus:outline-none"
+                          className="rounded-lg border border-black/[0.08] bg-white px-2 py-1.5 text-xs sm:col-span-3 focus:border-[#1B4D3E] focus:outline-none"
                         >
                           <option value="allergy_severe">Severe Allergy</option>
                           <option value="intolerance">Intolerance</option>
@@ -666,7 +666,7 @@ export function BeoEditorClient({
                               count: Math.max(1, Number(e.target.value) || 1),
                             })
                           }
-                          className="rounded-lg border border-[#E7E5E4] bg-white px-2.5 py-1.5 text-sm tabular-nums sm:col-span-2 focus:border-[#1B4D3E] focus:outline-none"
+                          className="rounded-lg border border-black/[0.08] bg-white px-2.5 py-1.5 text-sm tabular-nums sm:col-span-2 focus:border-[#1B4D3E] focus:outline-none"
                           title="Guest count"
                         />
                         <input
@@ -675,7 +675,7 @@ export function BeoEditorClient({
                             updateDietary(d.id, { guestName: e.target.value })
                           }
                           placeholder="Table / Name"
-                          className="rounded-lg border border-[#E7E5E4] bg-white px-2.5 py-1.5 text-xs sm:col-span-2 focus:border-[#1B4D3E] focus:outline-none"
+                          className="rounded-lg border border-black/[0.08] bg-white px-2.5 py-1.5 text-xs sm:col-span-2 focus:border-[#1B4D3E] focus:outline-none"
                         />
                         <div className="flex items-center gap-2 sm:col-span-12">
                           <input
@@ -684,7 +684,7 @@ export function BeoEditorClient({
                               updateDietary(d.id, { notes: e.target.value })
                             }
                             placeholder="Kitchen prep / cross-contact instructions"
-                            className="flex-1 rounded-lg border border-[#E7E5E4] bg-white px-2.5 py-1.5 text-xs text-stone-600 focus:border-[#1B4D3E] focus:outline-none"
+                            className="flex-1 rounded-lg border border-black/[0.08] bg-white px-2.5 py-1.5 text-xs text-stone-600 focus:border-[#1B4D3E] focus:outline-none"
                           />
                           <SeverityBadge severity={d.severity} />
                         </div>
@@ -704,7 +704,7 @@ export function BeoEditorClient({
           </section>
 
           {/* Run-of-Show Timeline */}
-          <section className="rounded-xl border border-[#E7E5E4] bg-white p-5 sm:p-6">
+          <section className="rounded-xl border border-black/[0.08] bg-white p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="font-display text-xl font-medium text-[#141413]">
@@ -727,7 +727,7 @@ export function BeoEditorClient({
                 <button
                   type="button"
                   onClick={addTimeline}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#E7E5E4] bg-stone-50 px-3 py-1.5 text-xs font-medium text-[#141413] hover:bg-stone-100"
+                  className="inline-flex items-center gap-1 rounded-lg border border-black/[0.08] bg-stone-50 px-3 py-1.5 text-xs font-medium text-[#141413] hover:bg-stone-100"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   Add Cue
@@ -739,7 +739,7 @@ export function BeoEditorClient({
               {event.timelineItems.map((t) => (
                 <div
                   key={t.id}
-                  className="rounded-xl border border-[#E7E5E4] bg-[#FAF9F7]/60 p-3"
+                  className="rounded-xl border border-black/[0.08] bg-[#FAF9F7]/60 p-3"
                 >
                   <div className="flex items-start gap-2">
                     <div className="grid flex-1 grid-cols-1 gap-2 sm:grid-cols-12">
@@ -749,7 +749,7 @@ export function BeoEditorClient({
                         onChange={(e) =>
                           updateTimeline(t.id, { time: e.target.value })
                         }
-                        className="rounded-lg border border-[#E7E5E4] bg-white px-2.5 py-1.5 text-sm font-medium tabular-nums sm:col-span-3 focus:border-[#1B4D3E] focus:outline-none"
+                        className="rounded-lg border border-black/[0.08] bg-white px-2.5 py-1.5 text-sm font-medium tabular-nums sm:col-span-3 focus:border-[#1B4D3E] focus:outline-none"
                       />
                       <input
                         value={t.title}
@@ -757,7 +757,7 @@ export function BeoEditorClient({
                           updateTimeline(t.id, { title: e.target.value })
                         }
                         placeholder="Cue title"
-                        className="rounded-lg border border-[#E7E5E4] bg-white px-2.5 py-1.5 text-sm font-medium sm:col-span-6 focus:border-[#1B4D3E] focus:outline-none"
+                        className="rounded-lg border border-black/[0.08] bg-white px-2.5 py-1.5 text-sm font-medium sm:col-span-6 focus:border-[#1B4D3E] focus:outline-none"
                       />
                       <select
                         value={t.owner}
@@ -766,7 +766,7 @@ export function BeoEditorClient({
                             owner: e.target.value as TimelineOwner,
                           })
                         }
-                        className="rounded-lg border border-[#E7E5E4] bg-white px-2 py-1.5 text-xs sm:col-span-3 focus:border-[#1B4D3E] focus:outline-none"
+                        className="rounded-lg border border-black/[0.08] bg-white px-2 py-1.5 text-xs sm:col-span-3 focus:border-[#1B4D3E] focus:outline-none"
                       >
                         <option value="kitchen">Kitchen</option>
                         <option value="banquet">Banquet</option>
@@ -781,7 +781,7 @@ export function BeoEditorClient({
                             updateTimeline(t.id, { details: e.target.value })
                           }
                           placeholder="Cue execution notes"
-                          className="flex-1 rounded-lg border border-[#E7E5E4] bg-white px-2.5 py-1.5 text-xs text-stone-600 focus:border-[#1B4D3E] focus:outline-none"
+                          className="flex-1 rounded-lg border border-black/[0.08] bg-white px-2.5 py-1.5 text-xs text-stone-600 focus:border-[#1B4D3E] focus:outline-none"
                         />
                         <OwnerPill owner={t.owner} />
                       </div>
@@ -800,7 +800,7 @@ export function BeoEditorClient({
           </section>
 
           {/* Client Notes */}
-          <section className="rounded-xl border border-[#E7E5E4] bg-white p-5 sm:p-6">
+          <section className="rounded-xl border border-black/[0.08] bg-white p-5 sm:p-6">
             <h2 className="font-display text-xl font-medium text-[#141413]">
               Client Notes
             </h2>
@@ -809,7 +809,7 @@ export function BeoEditorClient({
               value={event.clientNotes}
               onChange={(e) => updateField("clientNotes", e.target.value)}
               placeholder="Special seating, VIP requests, or client questions..."
-              className="mt-3 w-full rounded-lg border border-[#E7E5E4] px-3 py-2 text-sm focus:border-[#1B4D3E] focus:outline-none"
+              className="mt-3 w-full rounded-lg border border-black/[0.08] px-3 py-2 text-sm focus:border-[#1B4D3E] focus:outline-none"
             />
           </section>
         </div>
@@ -817,7 +817,7 @@ export function BeoEditorClient({
         {/* Right Rail */}
         <aside className="space-y-5 lg:col-span-4">
           {/* Deterministic Summary */}
-          <div className="rounded-xl border border-[#E7E5E4] bg-white p-5">
+          <div className="rounded-xl border border-black/[0.08] bg-white p-5">
             <h3 className="text-xs font-semibold tracking-wider text-stone-500 uppercase">
               Calculated Summary
             </h3>
@@ -868,7 +868,7 @@ export function BeoEditorClient({
                   </span>
                 </div>
               )}
-              <div className="flex justify-between border-t border-[#E7E5E4] pt-2.5">
+              <div className="flex justify-between border-t border-black/[0.08] pt-2.5">
                 <span className="text-stone-600">F&amp;B subtotal</span>
                 <span className="tabular-nums">
                   {formatCurrency(totals.fnbTotal, event.currency)}
@@ -880,7 +880,7 @@ export function BeoEditorClient({
                   {formatCurrency(totals.rentalTotal, event.currency)}
                 </span>
               </div>
-              <div className="flex justify-between border-t border-[#E7E5E4] pt-2.5">
+              <div className="flex justify-between border-t border-black/[0.08] pt-2.5">
                 <span className="font-medium text-[#141413]">
                   Estimated Total
                 </span>
@@ -923,12 +923,12 @@ export function BeoEditorClient({
           </div>
 
           {/* Shareable Live Links */}
-          <div className="rounded-xl border border-[#E7E5E4] bg-white p-5">
+          <div className="rounded-xl border border-black/[0.08] bg-white p-5">
             <h3 className="text-xs font-semibold tracking-wider text-stone-500 uppercase">
               Shareable Live Portals
             </h3>
             <div className="mt-3 space-y-2.5">
-              <div className="rounded-lg border border-[#E7E5E4] bg-[#FAF9F7] p-3">
+              <div className="rounded-lg border border-black/[0.08] bg-[#FAF9F7] p-3">
                 <p className="text-xs font-semibold text-[#141413]">
                   Client Selection &amp; Approval Link
                 </p>
@@ -962,7 +962,7 @@ export function BeoEditorClient({
                 </div>
               </div>
 
-              <div className="rounded-lg border border-[#E7E5E4] bg-[#FAF9F7] p-3">
+              <div className="rounded-lg border border-black/[0.08] bg-[#FAF9F7] p-3">
                 <p className="text-xs font-semibold text-[#141413]">
                   Kitchen &amp; Vendor Run-Sheet
                 </p>
@@ -1001,13 +1001,13 @@ export function BeoEditorClient({
           </div>
 
           {/* Live Scannable QR Codes */}
-          <div className="rounded-xl border border-[#E7E5E4] bg-white p-5">
+          <div className="rounded-xl border border-black/[0.08] bg-white p-5">
             <div className="flex items-center justify-between gap-2">
               <h3 className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-stone-500 uppercase">
                 <QrCode className="h-3.5 w-3.5" />
                 Live QR Pass
               </h3>
-              <div className="flex rounded-lg border border-[#E7E5E4] bg-[#FAF9F7] p-0.5 text-[11px] font-medium">
+              <div className="flex rounded-lg border border-black/[0.08] bg-[#FAF9F7] p-0.5 text-[11px] font-medium">
                 <button
                   type="button"
                   onClick={() => setQrView("kitchen")}
@@ -1056,7 +1056,7 @@ export function BeoEditorClient({
           </div>
 
           {/* Revision History */}
-          <div className="rounded-xl border border-[#E7E5E4] bg-white p-5">
+          <div className="rounded-xl border border-black/[0.08] bg-white p-5">
             <h3 className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-stone-500 uppercase">
               <History className="h-3.5 w-3.5" />
               Activity History
@@ -1078,7 +1078,7 @@ export function BeoEditorClient({
                 return (
                   <div
                     key={rev.id}
-                    className="relative border-l-2 border-[#E7E5E4] pl-3.5"
+                    className="relative border-l-2 border-black/[0.08] pl-3.5"
                   >
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span
@@ -1119,22 +1119,22 @@ export function BeoEditorClient({
       </div>
 
       {/* Sticky Save Bar */}
-      <div className="fixed right-0 bottom-0 left-0 z-30 border-t border-[#E7E5E4] bg-white/95 backdrop-blur-md">
+      <div className="fixed right-0 bottom-0 left-0 z-30 border-t border-black/[0.08] bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <input
             value={changeSummary}
             onChange={(e) => setChangeSummary(e.target.value)}
             placeholder="Optional change note for kitchen & client (e.g., 'Confirmed dairy-free risotto')"
-            className="flex-1 rounded-lg border border-[#E7E5E4] bg-[#FAF9F7] px-3 py-2 text-xs text-[#141413] placeholder:text-stone-400 focus:border-[#1B4D3E] focus:outline-none sm:max-w-md"
+            className="flex-1 rounded-lg border border-black/[0.08] bg-[#FAF9F7] px-3 py-2 text-xs text-[#141413] placeholder:text-stone-400 focus:border-[#1B4D3E] focus:outline-none sm:max-w-md"
           />
           <button
             type="button"
             onClick={handleSave}
             disabled={saving}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1B4D3E] px-5 py-2.5 text-sm font-medium text-white shadow-xs transition hover:bg-[#153d31] disabled:opacity-60"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#1B4D3E] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#153d31] disabled:opacity-60"
           >
             <Save className="h-4 w-4" />
-            {saving ? "Publishing..." : "Save & Publish"}
+            {saving ? "Publishing..." : "Save & publish"}
           </button>
         </div>
       </div>

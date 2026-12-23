@@ -12,7 +12,6 @@ import {
   Printer,
   Users,
   CheckCircle2,
-  Sparkles,
   ShieldCheck,
 } from "lucide-react";
 import type { BeoEvent, TimelineOwner } from "@/lib/types";
@@ -62,9 +61,9 @@ export function RunsheetClient({ event }: { event: BeoEvent }) {
       .length;
 
   return (
-    <div className="min-h-screen bg-[#FAF9F7]">
-      {/* High-Contrast Dark Operations Header */}
-      <header className="bg-[#141413] text-white">
+    <div className="min-h-dvh bg-[#FAF9F7]">
+      {/* Matte High-Contrast Operations Header */}
+      <header className="bg-[#111110] text-white">
         <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6">
           <div className="no-print mb-4 flex flex-wrap items-center justify-between gap-2">
             <Link
@@ -117,7 +116,7 @@ export function RunsheetClient({ event }: { event: BeoEvent }) {
                   </span>
                 )}
               </div>
-              <h1 className="mt-2 font-display text-3xl font-medium tracking-tight sm:text-4xl">
+              <h1 className="mt-3 font-display text-4xl leading-[1.06] font-medium tracking-[-0.02em] sm:text-5xl">
                 {event.eventName}
               </h1>
               <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-stone-300">
@@ -137,7 +136,7 @@ export function RunsheetClient({ event }: { event: BeoEvent }) {
             </div>
 
             <div className="flex flex-wrap items-stretch gap-3 sm:flex-nowrap">
-              <div className="flex flex-1 flex-col items-center justify-center rounded-xl border border-white/15 bg-white/5 px-5 py-3 md:items-end">
+              <div className="flex flex-1 flex-col items-center justify-center rounded-xl border border-white/[0.12] bg-white/5 px-5 py-3 md:items-end">
                 <span className="text-[10px] font-semibold tracking-wider text-stone-400 uppercase">
                   Total Covers
                 </span>
@@ -161,18 +160,15 @@ export function RunsheetClient({ event }: { event: BeoEvent }) {
             </div>
           </div>
 
-          {/* Latest Change Banner */}
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-400/30 bg-amber-500/10 px-4 py-2.5 text-xs text-amber-100">
-            <div className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4 shrink-0 text-amber-300" />
-              <span>
-                <strong className="text-white">Latest update:</strong>{" "}
-                {event.lastChangeSummary}
-              </span>
-            </div>
+          {/* Quiet Latest Change Strip */}
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-l-2 border-amber-400 bg-white/[0.05] px-4 py-2.5 text-xs text-stone-200">
+            <span>
+              <strong className="text-white">Latest update:</strong>{" "}
+              {event.lastChangeSummary}
+            </span>
             <span
               suppressHydrationWarning
-              className="font-mono text-[11px] text-amber-200"
+              className="font-mono text-[11px] text-stone-300"
             >
               {new Date(event.updatedAt).toLocaleString("en-US", {
                 month: "short",
@@ -234,7 +230,7 @@ export function RunsheetClient({ event }: { event: BeoEvent }) {
 
         {/* Room Layout & Allergy Tables */}
         {event.floorPlan.items.length > 0 && (
-          <section className="print-break-inside-avoid rounded-2xl border border-[#E7E5E4] bg-white p-5 sm:p-6">
+          <section className="print-break-inside-avoid rounded-2xl border border-black/[0.08] bg-white p-5 sm:p-6">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <div>
                 <h2 className="font-display text-2xl font-medium text-[#141413]">
@@ -282,11 +278,11 @@ export function RunsheetClient({ event }: { event: BeoEvent }) {
 
         {/* Other Dietary Needs */}
         {otherDietary.length > 0 && (
-          <section className="print-break-inside-avoid rounded-2xl border border-[#E7E5E4] bg-white p-5">
+          <section className="print-break-inside-avoid rounded-2xl border border-black/[0.08] bg-white p-5">
             <h2 className="text-xs font-semibold tracking-wider text-stone-500 uppercase">
               Additional Dietary Counts ({totals.intoleranceCount + totals.preferenceCount} covers)
             </h2>
-            <div className="mt-3 divide-y divide-[#E7E5E4]">
+            <div className="mt-3 divide-y divide-black/[0.06]">
               {otherDietary.map((d) => (
                 <div
                   key={d.id}
@@ -318,7 +314,7 @@ export function RunsheetClient({ event }: { event: BeoEvent }) {
         )}
 
         {/* Timed Run-of-Show */}
-        <section className="rounded-2xl border border-[#E7E5E4] bg-white p-5 sm:p-6">
+        <section className="rounded-2xl border border-black/[0.08] bg-white p-5 sm:p-6">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <h2 className="font-display text-2xl font-medium text-[#141413]">
               Execution Timeline
@@ -331,7 +327,7 @@ export function RunsheetClient({ event }: { event: BeoEvent }) {
                   className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
                     dept === f.value
                       ? "border-[#141413] bg-[#141413] text-white"
-                      : "border-[#E7E5E4] bg-white text-stone-600 hover:bg-stone-50"
+                      : "border-black/[0.08] bg-white text-stone-600 hover:bg-stone-50"
                   }`}
                 >
                   {f.label}
@@ -342,7 +338,7 @@ export function RunsheetClient({ event }: { event: BeoEvent }) {
 
           <div className="mt-4 space-y-2.5">
             {visibleTimeline.length === 0 ? (
-              <p className="rounded-lg border border-dashed border-[#E7E5E4] p-6 text-center text-xs text-stone-500">
+              <p className="rounded-lg border border-dashed border-black/[0.08] p-6 text-center text-xs text-stone-500">
                 No cues assigned to this department.
               </p>
             ) : (
@@ -354,7 +350,7 @@ export function RunsheetClient({ event }: { event: BeoEvent }) {
                     className={`print-break-inside-avoid flex flex-col gap-2 rounded-xl border p-4 sm:flex-row sm:items-start sm:gap-5 ${
                       isUpdated
                         ? "border-amber-300 bg-amber-50/70"
-                        : "border-[#E7E5E4] bg-[#FAF9F7]/50"
+                        : "border-black/[0.08] bg-[#FAF9F7]/50"
                     }`}
                   >
                     <div className="flex items-center gap-2 sm:w-28 sm:flex-col sm:items-start sm:gap-1">
@@ -389,7 +385,7 @@ export function RunsheetClient({ event }: { event: BeoEvent }) {
 
         {/* Selected Menu & Room/AV Setup */}
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          <section className="print-break-inside-avoid rounded-2xl border border-[#E7E5E4] bg-white p-5 sm:p-6">
+          <section className="print-break-inside-avoid rounded-2xl border border-black/[0.08] bg-white p-5 sm:p-6">
             <h2 className="font-display text-xl font-medium text-[#141413]">
               Confirmed Menu &amp; Bar ({totals.headcount} covers)
             </h2>
@@ -397,7 +393,7 @@ export function RunsheetClient({ event }: { event: BeoEvent }) {
               {selectedMenus.map((m) => (
                 <div
                   key={m.id}
-                  className="flex items-start gap-2.5 border-b border-[#E7E5E4] pb-3 last:border-b-0 last:pb-0"
+                  className="flex items-start gap-2.5 border-b border-black/[0.08] pb-3 last:border-b-0 last:pb-0"
                 >
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1B4D3E]" />
                   <div>
@@ -415,7 +411,7 @@ export function RunsheetClient({ event }: { event: BeoEvent }) {
             </div>
           </section>
 
-          <section className="print-break-inside-avoid rounded-2xl border border-[#E7E5E4] bg-white p-5 sm:p-6">
+          <section className="print-break-inside-avoid rounded-2xl border border-black/[0.08] bg-white p-5 sm:p-6">
             <h2 className="font-display text-xl font-medium text-[#141413]">
               Room Setup &amp; AV Specs
             </h2>
@@ -433,7 +429,7 @@ export function RunsheetClient({ event }: { event: BeoEvent }) {
                 <p className="mt-1">{event.avNotes || "No AV requirements listed."}</p>
               </div>
               {event.clientNotes && (
-                <div className="rounded-lg border border-[#E7E5E4] bg-[#FAF9F7] p-3">
+                <div className="rounded-lg border border-black/[0.08] bg-[#FAF9F7] p-3">
                   <p className="font-semibold tracking-wider text-stone-500 uppercase">
                     Client Notes
                   </p>
@@ -444,7 +440,7 @@ export function RunsheetClient({ event }: { event: BeoEvent }) {
           </section>
         </div>
 
-        <footer className="border-t border-[#E7E5E4] pt-5 text-center text-xs text-stone-500">
+        <footer className="border-t border-black/[0.08] pt-5 text-center text-xs text-stone-500">
           {event.beoNumber} · Live Run-Sheet powered by TableSheet
         </footer>
       </main>

@@ -170,63 +170,59 @@ export function DashboardClient({
   }
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-semibold tracking-wider text-stone-500 uppercase">
-            The Conservatory House, Hyderabad · Live Operations
+          <p className="text-sm text-stone-500">
+            The Conservatory House, Hyderabad
           </p>
-          <h1 className="mt-1 font-display text-3xl font-medium tracking-tight text-[#141413] sm:text-4xl">
-            Banquet Event Orders
+          <h1 className="mt-1 font-display text-4xl leading-[1.06] font-medium tracking-[-0.02em] text-[#141413] sm:text-5xl">
+            Banquet event orders
           </h1>
-          <p className="mt-1.5 max-w-2xl text-sm text-stone-600">
-            Create structured BEOs from messy email threads using Claude MCP, edit details here, share live selection portals with clients, and keep the kitchen synchronized.
+          <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-stone-600">
+            Structured event orders created from client emails via Claude MCP, editable in place, with live client portals and kitchen run-sheets.
           </p>
         </div>
 
         <button
           onClick={() => setShowNew(true)}
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-[#E7E5E4] bg-white px-4 py-2.5 text-sm font-medium text-[#141413] shadow-xs transition hover:border-stone-300 hover:bg-stone-50"
+          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-black/[0.1] bg-white px-4 py-2.5 text-sm font-medium text-[#141413] hover:bg-stone-50"
         >
           <Plus className="h-4 w-4" />
-          New Event BEO
+          New event BEO
         </button>
       </div>
 
-      {/* KPI Strip */}
-      <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        <div className="rounded-xl border border-[#E7E5E4] bg-white p-5">
-          <p className="text-xs font-medium text-stone-500">Upcoming Events</p>
-          <p className="mt-2 font-display text-3xl font-medium text-[#141413] tabular-nums">
+      {/* Editorial Hairline KPI Strip (Flat — no boxed card soup) */}
+      <div className="mt-9 grid grid-cols-2 gap-y-6 border-y border-black/[0.08] py-6 lg:grid-cols-4 lg:divide-x lg:divide-black/[0.07]">
+        <div className="lg:pr-6">
+          <p className="font-display text-4xl font-medium tracking-tight text-[#141413] tabular-nums">
             {stats.count}
           </p>
-          <p className="mt-1 text-xs text-stone-500">Active live portals</p>
+          <p className="mt-1 text-xs text-stone-500">Upcoming events</p>
         </div>
-        <div className="rounded-xl border border-[#E7E5E4] bg-white p-5">
-          <p className="text-xs font-medium text-stone-500">Total Covers</p>
-          <p className="mt-2 font-display text-3xl font-medium text-[#141413] tabular-nums">
+        <div className="lg:px-6">
+          <p className="font-display text-4xl font-medium tracking-tight text-[#141413] tabular-nums">
             {stats.totalGuests}
           </p>
-          <p className="mt-1 text-xs text-stone-500">Guaranteed / expected</p>
+          <p className="mt-1 text-xs text-stone-500">Total covers</p>
         </div>
-        <div className="rounded-xl border border-[#E7E5E4] bg-white p-5">
-          <p className="text-xs font-medium text-stone-500">Awaiting Client</p>
-          <p className="mt-2 font-display text-3xl font-medium text-amber-800 tabular-nums">
+        <div className="lg:px-6">
+          <p className="font-display text-4xl font-medium tracking-tight text-amber-800 tabular-nums">
             {stats.awaiting}
           </p>
-          <p className="mt-1 text-xs text-stone-500">Pending sign-off or revision</p>
+          <p className="mt-1 text-xs text-stone-500">Awaiting client</p>
         </div>
-        <div className="rounded-xl border border-[#E7E5E4] bg-white p-5">
-          <p className="text-xs font-medium text-stone-500">Severe Allergies</p>
+        <div className="lg:pl-6">
           <p
-            className={`mt-2 font-display text-3xl font-medium tabular-nums ${
+            className={`font-display text-4xl font-medium tracking-tight tabular-nums ${
               stats.severeAllergies > 0 ? "text-[#B91C1C]" : "text-[#141413]"
             }`}
           >
             {stats.severeAllergies}
           </p>
-          <p className="mt-1 text-xs text-stone-500">Flagged for kitchen pass</p>
+          <p className="mt-1 text-xs text-stone-500">Severe allergies flagged</p>
         </div>
       </div>
 
@@ -240,7 +236,7 @@ export function DashboardClient({
               className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${
                 filter === f.value
                   ? "border-[#141413] bg-[#141413] text-white"
-                  : "border-[#E7E5E4] bg-white text-stone-600 hover:border-stone-300 hover:text-[#141413]"
+                  : "border-black/[0.08] bg-white text-stone-600 hover:border-stone-300 hover:text-[#141413]"
               }`}
             >
               {f.label}
@@ -255,7 +251,7 @@ export function DashboardClient({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search event, client, BEO #..."
-            className="w-full rounded-lg border border-[#E7E5E4] bg-white py-2 pr-3 pl-9 text-sm text-[#141413] placeholder:text-stone-400 focus:border-[#1B4D3E] focus:outline-none"
+            className="w-full rounded-lg border border-black/[0.08] bg-white py-2 pr-3 pl-9 text-sm text-[#141413] placeholder:text-stone-400 focus:border-[#1B4D3E] focus:outline-none"
           />
         </div>
       </div>
@@ -263,7 +259,7 @@ export function DashboardClient({
       {/* Event Cards */}
       <div className="mt-5 space-y-3">
         {filtered.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-[#E7E5E4] bg-white p-12 text-center">
+          <div className="rounded-xl border border-dashed border-black/[0.08] bg-white p-12 text-center">
             <p className="text-sm font-medium text-stone-700">
               No Banquet Event Orders match your filter.
             </p>
@@ -282,40 +278,41 @@ export function DashboardClient({
             return (
               <div
                 key={ev.id}
-                className="group rounded-xl border border-[#E7E5E4] bg-white p-5 transition hover:border-stone-300 hover:shadow-xs"
+                className="group rounded-xl border border-black/[0.08] bg-white p-5 transition hover:border-stone-300 hover:shadow-xs"
               >
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-xs font-semibold text-stone-500">
+                      <span className="font-mono text-xs font-medium text-stone-500">
                         {ev.beoNumber}
                       </span>
-                      <StatusBadge status={ev.status} compact />
-                      {(ev.depositStatus === "held_stripe" ||
-                        ev.depositStatus === "held_demo") && (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-[#1B4D3E]/25 bg-[#1B4D3E]/10 px-2 py-0.5 text-xs font-medium text-[#1B4D3E]">
-                          <ShieldCheck className="h-3 w-3" />
-                          Deposit Held
+                      {ev.floorPlan.items.length > 0 && (
+                        <span
+                          className={`text-xs tabular-nums ${
+                            layout.capacityShortfall > 0
+                              ? "font-medium text-amber-800"
+                              : "text-stone-500"
+                          }`}
+                        >
+                          ·{" "}
+                          {layout.capacityShortfall > 0
+                            ? `${layout.seats} seats (short ${layout.capacityShortfall})`
+                            : `${layout.seats} seats`}
                         </span>
                       )}
+                      {(ev.depositStatus === "held_stripe" ||
+                        ev.depositStatus === "held_demo") && (
+                        <span className="inline-flex items-center gap-1 text-xs font-medium text-[#1B4D3E]">
+                          · <ShieldCheck className="h-3 w-3" />
+                          Deposit held
+                        </span>
+                      )}
+                      <StatusBadge status={ev.status} compact />
                       {totals.severeAllergyCount > 0 && (
                         <span className="inline-flex items-center gap-1 rounded-full border border-[#B91C1C]/25 bg-[#B91C1C]/10 px-2 py-0.5 text-xs font-medium text-[#B91C1C]">
                           <AlertTriangle className="h-3 w-3" />
                           {totals.severeAllergyCount} severe{" "}
                           {totals.severeAllergyCount === 1 ? "allergy" : "allergies"}
-                        </span>
-                      )}
-                      {ev.floorPlan.items.length > 0 && (
-                        <span
-                          className={`inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium tabular-nums ${
-                            layout.capacityShortfall > 0
-                              ? "border-amber-300 bg-amber-50 text-amber-800"
-                              : "border-stone-200 bg-stone-50 text-stone-700"
-                          }`}
-                        >
-                          {layout.capacityShortfall > 0
-                            ? `${layout.seats} seats (short ${layout.capacityShortfall})`
-                            : `${layout.seats} seats`}
                         </span>
                       )}
                     </div>
@@ -361,7 +358,7 @@ export function DashboardClient({
                   </div>
 
                   {/* Right side: Value + Actions */}
-                  <div className="flex flex-col gap-3 border-t border-[#E7E5E4] pt-4 lg:shrink-0 lg:items-end lg:border-t-0 lg:pt-0">
+                  <div className="flex flex-col gap-3 border-t border-black/[0.08] pt-4 lg:shrink-0 lg:items-end lg:border-t-0 lg:pt-0">
                     <div className="flex items-baseline gap-2 lg:flex-col lg:items-end lg:gap-0">
                       <span className="text-[11px] font-medium tracking-wider text-stone-500 uppercase">
                         Est. F&amp;B
@@ -371,32 +368,32 @@ export function DashboardClient({
                       </span>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-1.5">
                       <Link
                         href={`/events/${ev.id}`}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#141413] px-3 py-1.5 text-xs font-medium text-white transition hover:bg-stone-800"
+                        className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-[#111110] px-3.5 py-1.5 text-xs font-medium text-white transition hover:bg-stone-800"
                       >
                         <PenLine className="h-3.5 w-3.5" />
                         Edit BEO
                       </Link>
                       <Link
                         href={`/e/${ev.slug}`}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#E7E5E4] bg-white px-3 py-1.5 text-xs font-medium text-stone-700 transition hover:bg-stone-50"
+                        className="inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-stone-600 transition hover:bg-black/[0.04] hover:text-[#141413]"
                       >
                         <ExternalLink className="h-3.5 w-3.5" />
-                        Client Portal
+                        Client portal
                       </Link>
                       <Link
                         href={`/e/${ev.slug}/runsheet`}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#E7E5E4] bg-white px-3 py-1.5 text-xs font-medium text-stone-700 transition hover:bg-stone-50"
+                        className="inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-stone-600 transition hover:bg-black/[0.04] hover:text-[#141413]"
                       >
                         <ChefHat className="h-3.5 w-3.5" />
-                        Kitchen Sheet
+                        Kitchen sheet
                       </Link>
                       <button
                         onClick={() => copyClientLink(ev.slug, ev.id)}
-                        className="inline-flex items-center gap-1 rounded-lg border border-[#E7E5E4] bg-white p-1.5 text-stone-500 transition hover:bg-stone-50 hover:text-[#141413]"
-                        title="Copy Client Portal Link"
+                        className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg p-1.5 text-stone-500 transition hover:bg-black/[0.04] hover:text-[#141413]"
+                        title="Copy client portal link"
                       >
                         {copiedId === ev.id ? (
                           <Check className="h-3.5 w-3.5 text-[#1B4D3E]" />
@@ -420,10 +417,10 @@ export function DashboardClient({
           onClick={() => setShowNew(false)}
         >
           <div
-            className="w-full max-w-lg rounded-2xl border border-[#E7E5E4] bg-white shadow-2xl"
+            className="max-h-[90dvh] w-full max-w-lg overflow-y-auto overscroll-contain rounded-2xl border border-black/[0.08] bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-[#E7E5E4] px-6 py-4">
+            <div className="flex items-center justify-between border-b border-black/[0.08] px-6 py-4">
               <h2 className="font-display text-xl font-medium text-[#141413]">
                 New Banquet Event Order
               </h2>
@@ -451,7 +448,7 @@ export function DashboardClient({
                     setNewForm({ ...newForm, eventName: e.target.value })
                   }
                   placeholder="e.g., Horizon Summit Executive Dinner"
-                  className="mt-1 w-full rounded-lg border border-[#E7E5E4] px-3 py-2 text-sm focus:border-[#1B4D3E] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-black/[0.08] px-3 py-2 text-sm focus:border-[#1B4D3E] focus:outline-none"
                 />
               </div>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -466,7 +463,7 @@ export function DashboardClient({
                       setNewForm({ ...newForm, clientName: e.target.value })
                     }
                     placeholder="Maya Verma"
-                    className="mt-1 w-full rounded-lg border border-[#E7E5E4] px-3 py-2 text-sm focus:border-[#1B4D3E] focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-black/[0.08] px-3 py-2 text-sm focus:border-[#1B4D3E] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -479,7 +476,7 @@ export function DashboardClient({
                       setNewForm({ ...newForm, clientCompany: e.target.value })
                     }
                     placeholder="Horizon Ventures"
-                    className="mt-1 w-full rounded-lg border border-[#E7E5E4] px-3 py-2 text-sm focus:border-[#1B4D3E] focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-black/[0.08] px-3 py-2 text-sm focus:border-[#1B4D3E] focus:outline-none"
                   />
                 </div>
               </div>
@@ -495,7 +492,7 @@ export function DashboardClient({
                     onChange={(e) =>
                       setNewForm({ ...newForm, eventDate: e.target.value })
                     }
-                    className="mt-1 w-full rounded-lg border border-[#E7E5E4] px-3 py-2 text-sm focus:border-[#1B4D3E] focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-black/[0.08] px-3 py-2 text-sm focus:border-[#1B4D3E] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -505,6 +502,7 @@ export function DashboardClient({
                   <input
                     required
                     type="number"
+                    inputMode="numeric"
                     min={1}
                     value={newForm.expectedGuests}
                     onChange={(e) =>
@@ -513,7 +511,7 @@ export function DashboardClient({
                         expectedGuests: Number(e.target.value),
                       })
                     }
-                    className="mt-1 w-full rounded-lg border border-[#E7E5E4] px-3 py-2 text-sm tabular-nums focus:border-[#1B4D3E] focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-black/[0.08] px-3 py-2 text-sm tabular-nums focus:border-[#1B4D3E] focus:outline-none"
                   />
                 </div>
               </div>
@@ -527,14 +525,14 @@ export function DashboardClient({
                   onChange={(e) =>
                     setNewForm({ ...newForm, roomName: e.target.value })
                   }
-                  className="mt-1 w-full rounded-lg border border-[#E7E5E4] px-3 py-2 text-sm focus:border-[#1B4D3E] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-black/[0.08] px-3 py-2 text-sm focus:border-[#1B4D3E] focus:outline-none"
                 />
               </div>
               <div className="flex justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setShowNew(false)}
-                  className="rounded-lg border border-[#E7E5E4] px-4 py-2 text-sm font-medium text-stone-700 hover:bg-stone-50"
+                  className="rounded-lg border border-black/[0.08] px-4 py-2 text-sm font-medium text-stone-700 hover:bg-stone-50"
                 >
                   Cancel
                 </button>

@@ -285,9 +285,9 @@ export function ClientPortalClient({
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF9F7]">
+    <div className="min-h-dvh bg-[#FAF9F7]">
       {/* Elegant Minimal Client Header */}
-      <header className="border-b border-[#E7E5E4] bg-white">
+      <header className="border-b border-black/[0.08] bg-white">
         <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-2.5">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1B4D3E] text-white">
@@ -310,16 +310,16 @@ export function ClientPortalClient({
 
       <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
         {/* Hero Card */}
-        <div className="rounded-2xl border border-[#E7E5E4] bg-white p-6 sm:p-8">
+        <div className="rounded-2xl border border-black/[0.08] bg-white p-6 sm:p-8">
           <p className="text-xs font-semibold tracking-wider text-[#1B4D3E] uppercase">
             Prepared for {event.clientName}
             {event.clientCompany ? ` · ${event.clientCompany}` : ""}
           </p>
-          <h1 className="mt-2 font-display text-3xl font-medium tracking-tight text-[#141413] sm:text-4xl">
+          <h1 className="mt-2 font-display text-4xl leading-[1.06] font-medium tracking-[-0.02em] text-[#141413] sm:text-5xl">
             {event.eventName}
           </h1>
 
-          <div className="mt-5 grid grid-cols-1 gap-3 border-t border-[#E7E5E4] pt-5 sm:grid-cols-3">
+          <div className="mt-5 grid grid-cols-1 gap-3 border-t border-black/[0.08] pt-5 sm:grid-cols-3">
             <div className="flex items-center gap-2.5 text-sm text-stone-700">
               <Calendar className="h-4 w-4 shrink-0 text-[#1B4D3E]" />
               <span>{formatDisplayDate(event.eventDate)}</span>
@@ -382,7 +382,7 @@ export function ClientPortalClient({
         </div>
 
         {/* Step 1: Guaranteed Guest Count */}
-        <section className="mt-6 rounded-2xl border border-[#E7E5E4] bg-white p-6">
+        <section className="mt-6 rounded-2xl border border-black/[0.08] bg-white p-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h2 className="flex items-center gap-2 font-display text-xl font-medium text-[#141413]">
@@ -396,12 +396,13 @@ export function ClientPortalClient({
             <div className="flex items-center gap-2">
               <input
                 type="number"
+                inputMode="numeric"
                 min={1}
                 value={guaranteedGuests}
                 onChange={(e) =>
                   setGuaranteedGuests(Math.max(1, Number(e.target.value) || 1))
                 }
-                className="w-28 rounded-xl border border-[#E7E5E4] bg-[#FAF9F7] px-4 py-2.5 text-center text-lg font-semibold tabular-nums focus:border-[#1B4D3E] focus:outline-none"
+                className="w-28 rounded-xl border border-black/[0.08] bg-[#FAF9F7] px-4 py-2.5 text-center text-lg font-semibold tabular-nums focus:border-[#1B4D3E] focus:outline-none"
               />
               <span className="text-sm text-stone-500">guests</span>
             </div>
@@ -409,7 +410,7 @@ export function ClientPortalClient({
         </section>
 
         {/* Step 2: Menu & Beverage Selection */}
-        <section className="mt-6 rounded-2xl border border-[#E7E5E4] bg-white p-6">
+        <section className="mt-6 rounded-2xl border border-black/[0.08] bg-white p-6">
           <h2 className="font-display text-2xl font-medium text-[#141413]">
             Select Your Menu &amp; Bar
           </h2>
@@ -437,7 +438,7 @@ export function ClientPortalClient({
                           className={`flex w-full items-start justify-between gap-4 rounded-xl border p-4 text-left transition ${
                             active
                               ? "border-[#1B4D3E] bg-[#1B4D3E]/[0.04] ring-1 ring-[#1B4D3E]/20"
-                              : "border-[#E7E5E4] bg-white hover:border-stone-300"
+                              : "border-black/[0.08] bg-white hover:border-stone-300"
                           }`}
                         >
                           <div className="flex items-start gap-3">
@@ -489,7 +490,7 @@ export function ClientPortalClient({
           </div>
 
           {/* Live Summary */}
-          <div className="mt-6 rounded-xl border border-[#E7E5E4] bg-[#FAF9F7] p-4">
+          <div className="mt-6 rounded-xl border border-black/[0.08] bg-[#FAF9F7] p-4">
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
               <div className="text-xs text-stone-600">
                 <span className="font-semibold text-[#141413]">
@@ -527,7 +528,7 @@ export function ClientPortalClient({
               </div>
             </div>
             {layout.rentalLines.length > 0 && (
-              <div className="mt-3 grid grid-cols-1 gap-x-8 gap-y-2 border-t border-[#E7E5E4] pt-3 text-xs sm:grid-cols-2">
+              <div className="mt-3 grid grid-cols-1 gap-x-8 gap-y-2 border-t border-black/[0.08] pt-3 text-xs sm:grid-cols-2">
                 {layout.rentalLines.map((line) => (
                   <div
                     key={line.key}
@@ -551,7 +552,7 @@ export function ClientPortalClient({
 
         {/* Your Room Layout (Read-only) */}
         {event.floorPlan.items.length > 0 && (
-          <section className="mt-6 rounded-2xl border border-[#E7E5E4] bg-white p-6">
+          <section className="mt-6 rounded-2xl border border-black/[0.08] bg-white p-6">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <div>
                 <h2 className="font-display text-2xl font-medium text-[#141413]">
@@ -570,7 +571,7 @@ export function ClientPortalClient({
         )}
 
         {/* Step 3: Guest Allergies & Dietary Needs */}
-        <section className="mt-6 rounded-2xl border border-[#E7E5E4] bg-white p-6">
+        <section className="mt-6 rounded-2xl border border-black/[0.08] bg-white p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="font-display text-2xl font-medium text-[#141413]">
@@ -583,7 +584,7 @@ export function ClientPortalClient({
             <button
               type="button"
               onClick={addAllergy}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E7E5E4] bg-stone-50 px-3 py-1.5 text-xs font-medium text-[#141413] hover:bg-stone-100"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-black/[0.08] bg-stone-50 px-3 py-1.5 text-xs font-medium text-[#141413] hover:bg-stone-100"
             >
               <Plus className="h-3.5 w-3.5" />
               Add Allergy / Diet
@@ -592,7 +593,7 @@ export function ClientPortalClient({
 
           <div className="mt-4 space-y-2.5">
             {dietaryEntries.length === 0 ? (
-              <p className="rounded-lg border border-dashed border-[#E7E5E4] p-4 text-center text-xs text-stone-500">
+              <p className="rounded-lg border border-dashed border-black/[0.08] p-4 text-center text-xs text-stone-500">
                 No allergies listed. Click &ldquo;Add Allergy / Diet&rdquo; to notify the kitchen.
               </p>
             ) : (
@@ -602,7 +603,7 @@ export function ClientPortalClient({
                   className={`rounded-xl border p-3.5 ${
                     d.severity === "allergy_severe"
                       ? "border-[#B91C1C]/30 bg-[#B91C1C]/[0.03]"
-                      : "border-[#E7E5E4] bg-white"
+                      : "border-black/[0.08] bg-white"
                   }`}
                 >
                   <div className="flex items-start gap-2">
@@ -613,7 +614,7 @@ export function ClientPortalClient({
                           updateAllergy(d.id, { restriction: e.target.value })
                         }
                         placeholder="e.g., Nut Allergy, Celiac, Vegan"
-                        className="rounded-lg border border-[#E7E5E4] bg-white px-2.5 py-1.5 text-sm font-medium sm:col-span-5 focus:border-[#1B4D3E] focus:outline-none"
+                        className="rounded-lg border border-black/[0.08] bg-white px-2.5 py-1.5 text-sm font-medium sm:col-span-5 focus:border-[#1B4D3E] focus:outline-none"
                       />
                       <select
                         value={d.severity}
@@ -622,7 +623,7 @@ export function ClientPortalClient({
                             severity: e.target.value as DietarySeverity,
                           })
                         }
-                        className="rounded-lg border border-[#E7E5E4] bg-white px-2 py-1.5 text-xs sm:col-span-3 focus:border-[#1B4D3E] focus:outline-none"
+                        className="rounded-lg border border-black/[0.08] bg-white px-2 py-1.5 text-xs sm:col-span-3 focus:border-[#1B4D3E] focus:outline-none"
                       >
                         <option value="allergy_severe">Severe Allergy</option>
                         <option value="intolerance">Intolerance</option>
@@ -637,7 +638,7 @@ export function ClientPortalClient({
                             count: Math.max(1, Number(e.target.value) || 1),
                           })
                         }
-                        className="rounded-lg border border-[#E7E5E4] bg-white px-2.5 py-1.5 text-sm tabular-nums sm:col-span-2 focus:border-[#1B4D3E] focus:outline-none"
+                        className="rounded-lg border border-black/[0.08] bg-white px-2.5 py-1.5 text-sm tabular-nums sm:col-span-2 focus:border-[#1B4D3E] focus:outline-none"
                       />
                       <input
                         value={d.guestName || ""}
@@ -645,7 +646,7 @@ export function ClientPortalClient({
                           updateAllergy(d.id, { guestName: e.target.value })
                         }
                         placeholder="Name / Table"
-                        className="rounded-lg border border-[#E7E5E4] bg-white px-2.5 py-1.5 text-xs sm:col-span-2 focus:border-[#1B4D3E] focus:outline-none"
+                        className="rounded-lg border border-black/[0.08] bg-white px-2.5 py-1.5 text-xs sm:col-span-2 focus:border-[#1B4D3E] focus:outline-none"
                       />
                       <div className="flex items-center justify-between gap-2 sm:col-span-12">
                         <input
@@ -654,7 +655,7 @@ export function ClientPortalClient({
                             updateAllergy(d.id, { notes: e.target.value })
                           }
                           placeholder="Optional details (e.g., strict cross-contact)"
-                          className="flex-1 rounded-lg border border-[#E7E5E4] bg-white px-2.5 py-1.5 text-xs text-stone-600 focus:border-[#1B4D3E] focus:outline-none"
+                          className="flex-1 rounded-lg border border-black/[0.08] bg-white px-2.5 py-1.5 text-xs text-stone-600 focus:border-[#1B4D3E] focus:outline-none"
                         />
                         <SeverityBadge severity={d.severity} />
                       </div>
@@ -674,7 +675,7 @@ export function ClientPortalClient({
         </section>
 
         {/* Step 4: Timeline & Room Setup Preview */}
-        <section className="mt-6 rounded-2xl border border-[#E7E5E4] bg-white p-6">
+        <section className="mt-6 rounded-2xl border border-black/[0.08] bg-white p-6">
           <h2 className="font-display text-2xl font-medium text-[#141413]">
             Event Schedule &amp; Setup
           </h2>
@@ -684,7 +685,7 @@ export function ClientPortalClient({
               {event.roomSetup}
             </p>
           )}
-          <div className="mt-4 divide-y divide-[#E7E5E4]">
+          <div className="mt-4 divide-y divide-black/[0.06]">
             {event.timelineItems.map((item) => (
               <div
                 key={item.id}
@@ -708,7 +709,7 @@ export function ClientPortalClient({
         </section>
 
         {/* Step 5: Notes & Sign-Off */}
-        <section className="mt-6 rounded-2xl border border-[#E7E5E4] bg-white p-6">
+        <section className="mt-6 rounded-2xl border border-black/[0.08] bg-white p-6">
           <h2 className="flex items-center gap-2 font-display text-2xl font-medium text-[#141413]">
             <MessageSquare className="h-5 w-5 text-[#1B4D3E]" />
             Final Confirmation &amp; Sign-Off
@@ -723,7 +724,7 @@ export function ClientPortalClient({
                 value={clientNotes}
                 onChange={(e) => setClientNotes(e.target.value)}
                 placeholder="Any special requests, seating tweaks, or timing questions..."
-                className="mt-1 w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F7] px-3.5 py-2.5 text-sm focus:border-[#1B4D3E] focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-black/[0.08] bg-[#FAF9F7] px-3.5 py-2.5 text-sm focus:border-[#1B4D3E] focus:outline-none"
               />
             </div>
             <div>
@@ -734,7 +735,7 @@ export function ClientPortalClient({
                 value={signerName}
                 onChange={(e) => setSignerName(e.target.value)}
                 placeholder="Enter your name"
-                className="mt-1 w-full rounded-xl border border-[#E7E5E4] bg-white px-3.5 py-2.5 text-sm focus:border-[#1B4D3E] focus:outline-none sm:max-w-sm"
+                className="mt-1 w-full rounded-xl border border-black/[0.08] bg-white px-3.5 py-2.5 text-sm focus:border-[#1B4D3E] focus:outline-none sm:max-w-sm"
               />
             </div>
 
@@ -743,7 +744,7 @@ export function ClientPortalClient({
                 type="button"
                 disabled={submitting !== null}
                 onClick={() => submitAction("approve")}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1B4D3E] px-6 py-3 text-sm font-medium text-white shadow-xs transition hover:bg-[#153d31] disabled:opacity-60"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#1B4D3E] px-6 py-3 text-sm font-medium text-white hover:bg-[#153d31] disabled:opacity-60"
               >
                 <CheckCircle2 className="h-4 w-4" />
                 {submitting === "approve"
@@ -756,7 +757,7 @@ export function ClientPortalClient({
                 type="button"
                 disabled={submitting !== null}
                 onClick={() => submitAction("request_changes")}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#E7E5E4] bg-white px-5 py-3 text-sm font-medium text-[#141413] transition hover:bg-stone-50 disabled:opacity-60"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-black/[0.08] bg-white px-5 py-3 text-sm font-medium text-[#141413] transition hover:bg-stone-50 disabled:opacity-60"
               >
                 {submitting === "request_changes"
                   ? "Sending..."
@@ -776,7 +777,7 @@ export function ClientPortalClient({
 
         {/* Step 6: Optional Room Deposit Hold (via Stripe) */}
         {totals.depositPercent > 0 && (
-          <section className="mt-6 rounded-2xl border border-[#E7E5E4] bg-white p-6">
+          <section className="mt-6 rounded-2xl border border-black/[0.08] bg-white p-6">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
@@ -837,7 +838,7 @@ export function ClientPortalClient({
                 </span>
               </div>
             ) : (
-              <div className="mt-5 flex flex-col gap-3 border-t border-[#E7E5E4] pt-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="mt-5 flex flex-col gap-3 border-t border-black/[0.08] pt-4 sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-xs text-stone-500">
                   {stripeConfigured
                     ? "Redirects securely to Stripe Checkout (card, Apple Pay, or bank transfer)."
@@ -847,7 +848,7 @@ export function ClientPortalClient({
                   type="button"
                   disabled={depositBusy}
                   onClick={handleDepositClick}
-                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#635BFF] px-5 py-3 text-sm font-medium text-white shadow-xs transition hover:bg-[#5047e5] disabled:opacity-60"
+                  className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-[#635BFF] px-5 py-3 text-sm font-medium text-white hover:bg-[#5047e5] disabled:opacity-60"
                 >
                   <CreditCard className="h-4 w-4" />
                   {depositBusy
@@ -860,7 +861,7 @@ export function ClientPortalClient({
         )}
 
         {/* Subtle footer + quick jump to Kitchen Run-Sheet */}
-        <footer className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-[#E7E5E4] pt-6 text-xs text-stone-500 sm:flex-row">
+        <footer className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-black/[0.08] pt-6 text-xs text-stone-500 sm:flex-row">
           <span>
             Live Event Sheet powered by{" "}
             <Link href="/" className="font-semibold text-[#141413] hover:underline">
@@ -884,7 +885,7 @@ export function ClientPortalClient({
           onClick={() => setShowDepositModal(false)}
         >
           <div
-            className="w-full max-w-md overflow-hidden rounded-2xl border border-[#E7E5E4] bg-white shadow-2xl"
+            className="max-h-[90dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-black/[0.08] bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between bg-[#0A2540] px-6 py-4 text-white">
@@ -909,14 +910,14 @@ export function ClientPortalClient({
             </div>
 
             <div className="space-y-4 p-6">
-              <div className="rounded-xl border border-[#E7E5E4] bg-[#FAF9F7] p-4">
+              <div className="rounded-xl border border-black/[0.08] bg-[#FAF9F7] p-4">
                 <p className="text-xs text-stone-500">
                   {event.venueName} · {event.beoNumber}
                 </p>
                 <p className="mt-0.5 text-sm font-semibold text-[#141413]">
                   {event.eventName}
                 </p>
-                <div className="mt-3 flex items-baseline justify-between border-t border-[#E7E5E4] pt-2.5">
+                <div className="mt-3 flex items-baseline justify-between border-t border-black/[0.08] pt-2.5">
                   <span className="text-xs text-stone-600">
                     {totals.depositPercent}% room deposit hold
                   </span>
@@ -926,7 +927,7 @@ export function ClientPortalClient({
                 </div>
               </div>
 
-              <div className="rounded-xl border border-[#E7E5E4] p-3.5 text-xs">
+              <div className="rounded-xl border border-black/[0.08] p-3.5 text-xs">
                 <p className="font-semibold text-stone-700">
                   Demo Test Card (Pre-filled)
                 </p>

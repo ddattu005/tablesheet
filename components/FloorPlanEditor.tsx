@@ -174,14 +174,14 @@ export function FloorPlanEditor({
   return (
     <div className="space-y-4">
       {/* Toolbar: Palette + Room Size */}
-      <div className="flex flex-col gap-3 rounded-xl border border-[#E7E5E4] bg-[#FAF9F7] p-3 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-3 rounded-xl border border-black/[0.08] bg-[#FAF9F7] p-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap gap-1.5">
           {FLOOR_ITEM_TYPES.map((type) => (
             <button
               key={type}
               type="button"
               onClick={() => addItem(type)}
-              className="rounded-lg border border-[#E7E5E4] bg-white px-2.5 py-1.5 text-xs font-medium text-[#141413] transition hover:border-[#1B4D3E] hover:text-[#1B4D3E]"
+              className="rounded-lg border border-black/[0.08] bg-white px-2.5 py-1.5 text-xs font-medium text-[#141413] transition hover:border-[#1B4D3E] hover:text-[#1B4D3E]"
             >
               + {FLOOR_CATALOG[type].shortLabel}
             </button>
@@ -198,7 +198,7 @@ export function FloorPlanEditor({
               step={1}
               value={plan.room.w}
               onChange={(e) => updateRoom("w", e.target.value)}
-              className="w-14 rounded-md border border-[#E7E5E4] bg-white px-2 py-1 text-center tabular-nums focus:border-[#1B4D3E] focus:outline-none"
+              className="w-14 rounded-md border border-black/[0.08] bg-white px-2 py-1 text-center tabular-nums focus:border-[#1B4D3E] focus:outline-none"
             />
             <span>m</span>
           </label>
@@ -212,14 +212,14 @@ export function FloorPlanEditor({
               step={1}
               value={plan.room.h}
               onChange={(e) => updateRoom("h", e.target.value)}
-              className="w-14 rounded-md border border-[#E7E5E4] bg-white px-2 py-1 text-center tabular-nums focus:border-[#1B4D3E] focus:outline-none"
+              className="w-14 rounded-md border border-black/[0.08] bg-white px-2 py-1 text-center tabular-nums focus:border-[#1B4D3E] focus:outline-none"
             />
             <span>m</span>
           </label>
           <button
             type="button"
             onClick={exportJson}
-            className="inline-flex items-center gap-1 rounded-md border border-[#E7E5E4] bg-white px-2.5 py-1 font-medium text-stone-700 hover:bg-stone-50"
+            className="inline-flex items-center gap-1 rounded-md border border-black/[0.08] bg-white px-2.5 py-1 font-medium text-stone-700 hover:bg-stone-50"
             title="Export floor plan JSON"
           >
             <Download className="h-3.5 w-3.5" />
@@ -255,7 +255,7 @@ export function FloorPlanEditor({
                   <button
                     type="button"
                     onClick={rotateSelected}
-                    className="inline-flex items-center gap-1 rounded-md border border-[#E7E5E4] bg-white px-2.5 py-1 text-xs font-medium text-stone-700 hover:bg-stone-50"
+                    className="inline-flex items-center gap-1 rounded-md border border-black/[0.08] bg-white px-2.5 py-1 text-xs font-medium text-stone-700 hover:bg-stone-50"
                   >
                     <RotateCw className="h-3.5 w-3.5" />
                     Rotate 90°
@@ -263,7 +263,7 @@ export function FloorPlanEditor({
                   <button
                     type="button"
                     onClick={duplicateSelected}
-                    className="inline-flex items-center gap-1 rounded-md border border-[#E7E5E4] bg-white px-2.5 py-1 text-xs font-medium text-stone-700 hover:bg-stone-50"
+                    className="inline-flex items-center gap-1 rounded-md border border-black/[0.08] bg-white px-2.5 py-1 text-xs font-medium text-stone-700 hover:bg-stone-50"
                   >
                     <Copy className="h-3.5 w-3.5" />
                     Duplicate
@@ -287,7 +287,7 @@ export function FloorPlanEditor({
                   <input
                     value={selected.label}
                     onChange={(e) => updateSelected({ label: e.target.value })}
-                    className="mt-0.5 w-full rounded-lg border border-[#E7E5E4] bg-white px-2.5 py-1.5 text-sm focus:border-[#1B4D3E] focus:outline-none"
+                    className="mt-0.5 w-full rounded-lg border border-black/[0.08] bg-white px-2.5 py-1.5 text-sm focus:border-[#1B4D3E] focus:outline-none"
                   />
                 </div>
                 {(selected.type === "round" || selected.type === "rect") && (
@@ -305,7 +305,7 @@ export function FloorPlanEditor({
                           seats: Math.max(0, Number(e.target.value) || 0),
                         })
                       }
-                      className="mt-0.5 w-full rounded-lg border border-[#E7E5E4] bg-white px-2.5 py-1.5 text-sm tabular-nums focus:border-[#1B4D3E] focus:outline-none"
+                      className="mt-0.5 w-full rounded-lg border border-black/[0.08] bg-white px-2.5 py-1.5 text-sm tabular-nums focus:border-[#1B4D3E] focus:outline-none"
                     />
                   </div>
                 )}
@@ -325,7 +325,7 @@ export function FloorPlanEditor({
                       updateSelected({ note: e.target.value || undefined })
                     }
                     placeholder="e.g., Severe peanut allergy — nut-free plate"
-                    className="mt-0.5 w-full rounded-lg border border-[#E7E5E4] bg-white px-2.5 py-1.5 text-sm focus:border-[#B91C1C] focus:outline-none"
+                    className="mt-0.5 w-full rounded-lg border border-black/[0.08] bg-white px-2.5 py-1.5 text-sm focus:border-[#B91C1C] focus:outline-none"
                   />
                 </div>
               </div>
@@ -338,8 +338,8 @@ export function FloorPlanEditor({
         </div>
 
         {/* Live Numbers Side Panel */}
-        <div className="space-y-3 rounded-xl border border-[#E7E5E4] bg-[#FAF9F7] p-4 xl:col-span-4">
-          <div className="flex items-center justify-between border-b border-[#E7E5E4] pb-2.5">
+        <div className="space-y-3 rounded-xl border border-black/[0.08] bg-[#FAF9F7] p-4 xl:col-span-4">
+          <div className="flex items-center justify-between border-b border-black/[0.08] pb-2.5">
             <span className="text-xs font-semibold tracking-wider text-stone-500 uppercase">
               Room → Numbers
             </span>
@@ -354,7 +354,7 @@ export function FloorPlanEditor({
                 ? "border-amber-300 bg-amber-50 text-amber-900"
                 : layout.seats > 0
                   ? "border-[#1B4D3E]/25 bg-[#1B4D3E]/10 text-[#1B4D3E]"
-                  : "border-[#E7E5E4] bg-white text-stone-600"
+                  : "border-black/[0.08] bg-white text-stone-600"
             }`}
           >
             <div className="flex items-baseline justify-between">
@@ -397,7 +397,7 @@ export function FloorPlanEditor({
                 Place items on the floor plan to calculate rental quantities and cost automatically.
               </p>
             ) : (
-              <div className="mt-2 divide-y divide-[#E7E5E4] text-xs">
+              <div className="mt-2 divide-y divide-black/[0.06] text-xs">
                 {layout.rentalLines.map((line) => (
                   <div
                     key={line.key}
@@ -427,7 +427,7 @@ export function FloorPlanEditor({
           </div>
 
           {layout.flaggedTables.length > 0 && (
-            <div className="border-t border-[#E7E5E4] pt-2.5">
+            <div className="border-t border-black/[0.08] pt-2.5">
               <p className="text-[11px] font-semibold tracking-wider text-[#B91C1C] uppercase">
                 Flagged Tables ({layout.flaggedTables.length})
               </p>
