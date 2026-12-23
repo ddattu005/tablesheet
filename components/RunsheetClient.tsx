@@ -39,8 +39,8 @@ export function RunsheetClient({ event }: { event: BeoEvent }) {
   const [dept, setDept] = useState<"all" | TimelineOwner>("all");
   const totals = useMemo(() => computeBeoTotals(event), [event]);
   const layout = useMemo(
-    () => computeLayoutTotals(event.floorPlan, totals.headcount),
-    [event.floorPlan, totals.headcount]
+    () => computeLayoutTotals(event.floorPlan, totals.headcount, event.currency),
+    [event.floorPlan, totals.headcount, event.currency]
   );
 
   const severeAllergies = event.dietaryEntries.filter(

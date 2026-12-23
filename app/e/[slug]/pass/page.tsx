@@ -37,7 +37,11 @@ export default async function LiveEventPassPage({
   if (!event) notFound();
 
   const totals = computeBeoTotals(event);
-  const layout = computeLayoutTotals(event.floorPlan, totals.headcount);
+  const layout = computeLayoutTotals(
+    event.floorPlan,
+    totals.headcount,
+    event.currency
+  );
   const severeAllergies = event.dietaryEntries.filter(
     (d) => d.severity === "allergy_severe"
   );

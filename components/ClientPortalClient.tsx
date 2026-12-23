@@ -195,8 +195,8 @@ export function ClientPortalClient({
 
   const totals = useMemo(() => computeBeoTotals(previewEvent), [previewEvent]);
   const layout = useMemo(
-    () => computeLayoutTotals(event.floorPlan, totals.headcount),
-    [event.floorPlan, totals.headcount]
+    () => computeLayoutTotals(event.floorPlan, totals.headcount, event.currency),
+    [event.floorPlan, totals.headcount, event.currency]
   );
   const isLocked = event.status === "approved_locked";
 

@@ -61,8 +61,8 @@ export function BeoEditorClient({
 
   const totals = useMemo(() => computeBeoTotals(event), [event]);
   const layout = useMemo(
-    () => computeLayoutTotals(event.floorPlan, totals.headcount),
-    [event.floorPlan, totals.headcount]
+    () => computeLayoutTotals(event.floorPlan, totals.headcount, event.currency),
+    [event.floorPlan, totals.headcount, event.currency]
   );
 
   function updateField<K extends keyof BeoEvent>(key: K, value: BeoEvent[K]) {

@@ -7,11 +7,11 @@ import type {
 import { computeLayoutTotals, normalizeFloorPlan } from "./floorplan";
 
 export const SUPPORTED_CURRENCIES = [
+  "INR",
   "USD",
   "SGD",
   "GBP",
   "EUR",
-  "INR",
   "AED",
   "AUD",
 ] as const;
@@ -38,7 +38,8 @@ export function computeBeoTotals(event: BeoEvent): BeoTotals {
   const fnbTotal = Math.round(totalPerGuest * headcount * 100) / 100;
   const rentalTotal = computeLayoutTotals(
     normalizeFloorPlan(event.floorPlan),
-    headcount
+    headcount,
+    event.currency
   ).rentalTotal;
   const estimatedTotal = Math.round((fnbTotal + rentalTotal) * 100) / 100;
   const depositPercent = Math.min(
@@ -81,16 +82,17 @@ export function computeBeoTotals(event: BeoEvent): BeoTotals {
   };
 }
 
-export function formatCurrency(amount: number, currency = "USD"): string {
-  const code = (currency || "USD").toUpperCase();
+export function formatCurrency(amount: number, currency = "INR"): string {
+  const code = (currency || "INR").toUpperCase();
+  const locale = code === "INR" ? "en-IN" : "en-US";
   try {
-    return new Intl.NumberFormat("en-US", {
+    return new Intl.NumberFormat(locale, {
       style: "currency",
       currency: code,
       maximumFractionDigits: amount % 1 === 0 ? 0 : 2,
     }).format(amount);
   } catch {
-    return `${code} ${amount.toLocaleString("en-US")}`;
+    return `${code} ${amount.toLocaleString(locale)}`;
   }
 }
 

@@ -46,8 +46,8 @@ export function FloorPlanEditor({
   const dragRef = useRef<{ id: string; dx: number; dy: number } | null>(null);
 
   const layout = useMemo(
-    () => computeLayoutTotals(plan, headcount),
-    [plan, headcount]
+    () => computeLayoutTotals(plan, headcount, currency),
+    [plan, headcount, currency]
   );
   const selected = useMemo(
     () => plan.items.find((i) => i.id === selectedId) || null,

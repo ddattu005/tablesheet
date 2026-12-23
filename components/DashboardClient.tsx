@@ -121,13 +121,14 @@ export function DashboardClient({
         body: JSON.stringify({
           ...newForm,
           expectedGuests: Number(newForm.expectedGuests) || 50,
+          currency: "INR",
           status: "draft",
           menuOptions: [
             {
               category: "food",
               name: "3-Course Seasonal Plated Dinner",
               description: "Starter, choice of two mains, and seasonal dessert.",
-              pricePerGuest: 110,
+              pricePerGuest: 2600,
               selected: true,
               dietaryTags: ["GF option", "Vegetarian option"],
             },
@@ -135,7 +136,7 @@ export function DashboardClient({
               category: "beverage",
               name: "Classic Wine, Beer & Craft Cocktail Bar (4 hrs)",
               description: "Curated house wines, craft beer, signature cocktail, and zero-proof options.",
-              pricePerGuest: 60,
+              pricePerGuest: 1500,
               selected: true,
               dietaryTags: ["Zero-proof option"],
             },
@@ -174,7 +175,7 @@ export function DashboardClient({
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs font-semibold tracking-wider text-stone-500 uppercase">
-            The Conservatory House · Live Operations
+            The Conservatory House, Hyderabad · Live Operations
           </p>
           <h1 className="mt-1 font-display text-3xl font-medium tracking-tight text-[#141413] sm:text-4xl">
             Banquet Event Orders
@@ -273,7 +274,11 @@ export function DashboardClient({
         ) : (
           filtered.map((ev) => {
             const totals = computeBeoTotals(ev);
-            const layout = computeLayoutTotals(ev.floorPlan, totals.headcount);
+            const layout = computeLayoutTotals(
+              ev.floorPlan,
+              totals.headcount,
+              ev.currency
+            );
             return (
               <div
                 key={ev.id}

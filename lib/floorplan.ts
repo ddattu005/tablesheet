@@ -324,12 +324,18 @@ export function normalizeFloorPlan(raw?: FloorPlanInput | FloorPlan | null): Flo
   };
 }
 
+export function currencyRentalMultiplier(currency?: string): number {
+  return (currency || "INR").toUpperCase() === "INR" ? 50 : 1;
+}
+
 export function computeLayoutTotals(
   plan: FloorPlan,
-  headcount: number
+  headcount: number,
+  currency = "INR"
 ): LayoutTotals {
   const safePlan = normalizeFloorPlan(plan);
   const { items, room } = safePlan;
+  const mult = currencyRentalMultiplier(currency);
 
   let seats = 0;
   let tableCount = 0;
@@ -394,16 +400,17 @@ export function computeLayoutTotals(
     });
   };
 
-  pushLine("round", "Round tables (10-top)", roundCount, FLOOR_CATALOG.round.tablePrice);
-  pushLine("rect", "Rectangular tables", rectCount, FLOOR_CATALOG.rect.tablePrice);
-  pushLine("cocktail", "Cocktail high-tops", cocktailCount, FLOOR_CATALOG.cocktail.tablePrice);
-  pushLine("chairs", "Chairs", chairs, FLOOR_CATALOG.round.seatChairPrice);
+  pushLine("round", "Round tables (10-top)", roundCount, FLOOR_CATALOG.round.tablePrice * mult);
+  pushLine("rect", "Rectangular tables", rectCount, FLOOR_CATALOG.rect.tablePrice * mult);
+  pushLine("cocktail", "Cocktail high-tops", cocktailCount, FLOOR_CATALOG.cocktail.tablePrice * mult);
+  pushLine("chairs", "Chairs", chairs, FLOOR_CATALOG.round.seatChairPrice * mult);
 
   // Linens priced per table type for exact sum matching
   const linenTotal =
-    roundCount * FLOOR_CATALOG.round.linenPrice +
-    rectCount * FLOOR_CATALOG.rect.linenPrice +
-    cocktailCount * FLOOR_CATALOG.cocktail.linenPrice;
+    (roundCount * FLOOR_CATALOG.round.linenPrice +
+      rectCount * FLOOR_CATALOG.rect.linenPrice +
+      cocktailCount * FLOOR_CATALOG.cocktail.linenPrice) *
+    mult;
   if (linens > 0) {
     rentalLines.push({
       key: "linens",
@@ -414,11 +421,11 @@ export function computeLayoutTotals(
     });
   }
 
-  pushLine("stage", "Stage", stageCount, FLOOR_CATALOG.stage.tablePrice);
-  pushLine("bar", "Bar", barCount, FLOOR_CATALOG.bar.tablePrice);
-  pushLine("buffet", "Buffet station", buffetCount, FLOOR_CATALOG.buffet.tablePrice);
-  pushLine("dance", "Dance floor", danceCount, FLOOR_CATALOG.dance.tablePrice);
-  pushLine("av", "AV booth", avCount, FLOOR_CATALOG.av.tablePrice);
+  pushLine("stage", "Stage", stageCount, FLOOR_CATALOG.stage.tablePrice * mult);
+  pushLine("bar", "Bar", barCount, FLOOR_CATALOG.bar.tablePrice * mult);
+  pushLine("buffet", "Buffet station", buffetCount, FLOOR_CATALOG.buffet.tablePrice * mult);
+  pushLine("dance", "Dance floor", danceCount, FLOOR_CATALOG.dance.tablePrice * mult);
+  pushLine("av", "AV booth", avCount, FLOOR_CATALOG.av.tablePrice * mult);
 
   const rentalTotal =
     Math.round(rentalLines.reduce((sum, l) => sum + l.total, 0) * 100) / 100;

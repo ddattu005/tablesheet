@@ -8,14 +8,15 @@ const DEMO_PROMPT = `Create a live Banquet Event Order in TableSheet from this m
 From: Elena Morales <elena@northstarlabs.example>
 Subject: Q1 Leadership Dinner — Jan 16, 2027
 
-Hi! Locking in the Private Conservatory for ~150 guests (5:30 PM cocktails, 6:30 PM speeches, 7:00 PM plated dinner, wrapping by 10:30 PM).
+Hi! Locking in the Private Conservatory in Hyderabad for ~150 guests (5:30 PM cocktails, 6:30 PM speeches, 7:00 PM plated dinner, wrapping by 10:30 PM).
+Currency: INR (Indian Rupees).
 Setup: 15 rounds of 10 + west stage with 1 podium mic, 2 wireless handhelds, and slide deck projector.
 Menu options to let us pick:
-- 3-Course Autumn Tasting ($120/guest, selected)
-- 4-Course Chef Reserve Upgrade ($160/guest, optional)
-- Craft Cocktails & Reserve Wine Bar ($72/guest, selected)
-- Zero-Proof Botanical Pairing ($36/guest, optional)
-- Late-Night Espresso & Tartlets ($20/guest, optional)
+- 3-Course Autumn Tasting (₹2,800/guest, selected)
+- 4-Course Chef Reserve Upgrade (₹3,800/guest, optional)
+- Craft Cocktails & Reserve Wine Bar (₹1,800/guest, selected)
+- Zero-Proof Botanical Pairing (₹900/guest, optional)
+- Late-Night Espresso & Tartlets (₹500/guest, optional)
 
 Dietary notes from RSVP sheet so far:
 - 2 severe peanut allergies (anaphylactic — Table 2 & Table 8)

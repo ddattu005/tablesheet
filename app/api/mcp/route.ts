@@ -115,7 +115,7 @@ function buildHandler(baseUrl: string) {
           currency: z
             .string()
             .optional()
-            .describe("3-letter currency code: USD, SGD, GBP, EUR, INR, AED, or AUD (defaults to USD)"),
+            .describe("3-letter currency code: INR, USD, SGD, GBP, EUR, AED, or AUD (defaults to INR)"),
           depositPercent: z
             .number()
             .min(0)
@@ -558,7 +558,8 @@ function buildHandler(baseUrl: string) {
                   totals: computeBeoTotals(event),
                   layout: computeLayoutTotals(
                     event.floorPlan,
-                    computeBeoTotals(event).headcount
+                    computeBeoTotals(event).headcount,
+                    event.currency
                   ),
                   urls: buildEventUrls(baseUrl, event),
                   recentRevisions: revisions.slice(0, 5),
@@ -637,7 +638,11 @@ function buildHandler(baseUrl: string) {
                     dietaryEntries: updatedDietary,
                   },
                   recentRevisions: revisions.slice(0, 6),
-                  layout: computeLayoutTotals(event.floorPlan, totals.headcount),
+                  layout: computeLayoutTotals(
+                    event.floorPlan,
+                    totals.headcount,
+                    event.currency
+                  ),
                   kitchenRunsheetUrl: buildEventUrls(baseUrl, event)
                     .kitchenRunsheetUrl,
                 },
@@ -727,7 +732,8 @@ function buildHandler(baseUrl: string) {
         const totals = computeBeoTotals(result.event);
         const layout = computeLayoutTotals(
           result.event.floorPlan,
-          totals.headcount
+          totals.headcount,
+          result.event.currency
         );
         const urls = buildEventUrls(baseUrl, result.event);
 

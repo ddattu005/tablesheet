@@ -179,7 +179,7 @@ function rowToEvent(r: DbEventRow): BeoEvent {
       r.guaranteed_guests === null || r.guaranteed_guests === undefined
         ? null
         : Number(r.guaranteed_guests),
-    currency: r.currency || "USD",
+    currency: r.currency || "INR",
     depositPercent:
       typeof r.deposit_percent === "number" ? r.deposit_percent : 25,
     depositStatus:
@@ -378,7 +378,7 @@ export async function createEvent(
     id,
     slug,
     beoNumber,
-    venueName: input.venueName?.trim() || "The Conservatory House",
+    venueName: input.venueName?.trim() || "The Conservatory House, Hyderabad",
     eventName: input.eventName.trim(),
     clientName: input.clientName.trim(),
     clientCompany: input.clientCompany?.trim() || "",
@@ -394,7 +394,7 @@ export async function createEvent(
       input.guaranteedGuests === undefined || input.guaranteedGuests === null
         ? null
         : Math.max(1, Math.round(input.guaranteedGuests)),
-    currency: (input.currency || "USD").toUpperCase(),
+    currency: (input.currency || "INR").toUpperCase(),
     depositPercent: Math.min(
       100,
       Math.max(0, Number(input.depositPercent ?? 25))

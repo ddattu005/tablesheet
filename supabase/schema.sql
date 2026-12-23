@@ -21,7 +21,7 @@ create table if not exists public.beo_events (
   av_notes text not null default '',
   expected_guests integer not null default 50,
   guaranteed_guests integer,
-  currency text not null default 'USD',
+  currency text not null default 'INR',
   deposit_percent integer not null default 25,
   deposit_status text not null default 'pending'
     check (deposit_status in ('not_required', 'pending', 'held_stripe', 'held_demo')),
