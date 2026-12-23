@@ -80,8 +80,7 @@ export default async function LiveEventPassPage({
                 </div>
               </div>
 
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.16] bg-[#111110]/70 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-emerald-300 backdrop-blur-[2px]">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              <span className="inline-flex items-center rounded-full border border-white/[0.16] bg-[#111110]/70 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-emerald-300 backdrop-blur-[2px]">
                 LIVE PASS
               </span>
             </div>
@@ -102,7 +101,6 @@ export default async function LiveEventPassPage({
 
             {/* Customized Pass Holder Strip */}
             <div className="mt-5 rounded-lg border border-white/[0.14] bg-[#111110]/55 px-4 py-3 backdrop-blur-[2px]">
-              <div className="mb-2 h-0.5 w-10 rounded-full bg-[#C26D2D]" />
               <p className="text-[11px] font-medium text-stone-300">
                 Event Pass issued for
               </p>
@@ -193,7 +191,7 @@ export default async function LiveEventPassPage({
           )}
 
           {/* Quiet Latest Update Strip */}
-          <div className="border-l-2 border-amber-500 bg-amber-500/[0.06] px-3.5 py-2.5 text-xs leading-relaxed text-stone-800">
+          <div className="rounded-lg border border-black/[0.08] bg-white px-3.5 py-2.5 text-xs leading-relaxed text-stone-800">
             <strong className="font-semibold text-[#141413]">
               Latest update:
             </strong>{" "}
@@ -218,8 +216,8 @@ export default async function LiveEventPassPage({
             </Link>
           </div>
 
-          <p className="pt-1 text-center text-[11px] text-stone-400">
-            TableSheet Live Pass · Always synced, never stale
+          <p className="pt-1 text-center text-[11px] text-stone-600">
+            TableSheet Live Pass · Synced with venue sheet
           </p>
         </div>
       </div>

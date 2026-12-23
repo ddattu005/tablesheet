@@ -61,9 +61,9 @@ export function RunsheetClient({ event }: { event: BeoEvent }) {
       .length;
 
   return (
-    <div className="min-h-dvh bg-[#FAF9F7]">
+    <div className="min-h-dvh bg-[#FAF8F4]">
       {/* Matte High-Contrast Operations Header */}
-      <header className="bg-[#111110] text-white">
+      <header className="bg-[#111110] text-white print:border-b print:border-black/20 print:bg-white print:text-black">
         <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6">
           <div className="no-print mb-4 flex flex-wrap items-center justify-between gap-2">
             <Link
@@ -82,7 +82,7 @@ export function RunsheetClient({ event }: { event: BeoEvent }) {
               </Link>
               <Link
                 href={`/e/${event.slug}`}
-                className="rounded-lg border border-stone-700 px-3 py-1.5 text-xs font-medium text-stone-200 hover:bg-stone-800"
+                className="rounded-lg border border-white/[0.16] px-3 py-1.5 text-xs font-medium text-stone-200 hover:bg-stone-800"
               >
                 Client Portal
               </Link>
@@ -161,14 +161,14 @@ export function RunsheetClient({ event }: { event: BeoEvent }) {
           </div>
 
           {/* Quiet Latest Change Strip */}
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-l-2 border-amber-400 bg-white/[0.05] px-4 py-2.5 text-xs text-stone-200">
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/[0.14] bg-white/[0.06] px-4 py-2.5 text-xs text-stone-200 print:border-black/20 print:bg-stone-50 print:text-black">
             <span>
-              <strong className="text-white">Latest update:</strong>{" "}
+              <strong className="text-white print:text-black">Latest update:</strong>{" "}
               {event.lastChangeSummary}
             </span>
             <span
               suppressHydrationWarning
-              className="font-mono text-[11px] text-stone-300"
+              className="font-mono text-[11px] text-stone-300 print:text-stone-600"
             >
               {new Date(event.updatedAt).toLocaleString("en-US", {
                 month: "short",

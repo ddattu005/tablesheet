@@ -17,7 +17,7 @@ export function TopNav({
 
   return (
     <>
-      <header className="no-print sticky top-0 z-40 border-b border-black/[0.08] bg-[#FAF9F7]/90 backdrop-blur-md">
+      <header className="no-print sticky top-0 z-40 border-b border-black/[0.08] bg-[#FAF8F4]/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-4">
             <Link
@@ -53,7 +53,7 @@ export function TopNav({
 
           <button
             onClick={() => setMcpOpen(true)}
-            className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#1B4D3E] px-4 py-2 text-xs font-medium text-white hover:bg-[#153d31] sm:text-sm"
+            className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-black/[0.12] bg-white px-4 py-2 text-xs font-medium text-[#141413] hover:bg-stone-50 sm:text-sm"
           >
             <Plug className="h-3.5 w-3.5" />
             <span>Connect Claude MCP</span>

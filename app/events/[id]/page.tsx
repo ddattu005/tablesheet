@@ -21,7 +21,7 @@ export default async function EventEditorPage({
   const storageMode = getStorageMode();
 
   return (
-    <div className="min-h-screen bg-[#FAF9F7]">
+    <div className="min-h-dvh bg-[#FAF8F4]">
       <TopNav backHref="/" backLabel="All Events" storageMode={storageMode} />
       <BeoEditorClient initialEvent={event} initialRevisions={revisions} />
     </div>

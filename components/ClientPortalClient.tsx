@@ -199,6 +199,11 @@ export function ClientPortalClient({
     [event.floorPlan, totals.headcount, event.currency]
   );
   const isLocked = event.status === "approved_locked";
+  const [editUnlocked, setEditUnlocked] = useState(false);
+  const inputsDisabled = isLocked && !editUnlocked;
+  const showConservatoryHero = event.venueName
+    .toLowerCase()
+    .includes("conservatory");
 
   function toggleMenu(id: string) {
     setSelectedIds((prev) =>
@@ -259,6 +264,9 @@ export function ClientPortalClient({
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Could not submit response");
       setEvent(data.event);
+      if (action === "approve") {
+        setEditUnlocked(false);
+      }
       setDietaryEntries(data.event.dietaryEntries);
       setSelectedIds(
         data.event.menuOptions
@@ -311,23 +319,24 @@ export function ClientPortalClient({
       <main className="animate-fade-up mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
         {/* Hero Card */}
         <div className="overflow-hidden rounded-2xl border border-black/[0.08] bg-white">
-          <div className="relative h-44 overflow-hidden sm:h-56">
-            <img
-              src="/images/conservatory-hero.jpg"
-              alt={`${event.venueName} private dining conservatory`}
-              className="h-full w-full object-cover"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-[#111110]/85 via-[#111110]/25 to-transparent"
-            />
-            <div className="absolute right-6 bottom-4 left-6 sm:right-8 sm:left-8">
-              <div className="mb-2 h-0.5 w-8 rounded-full bg-[#C26D2D]" />
-              <p className="font-mono text-[11px] font-medium tracking-wider text-white/95 uppercase">
-                {event.venueName} · {event.beoNumber}
-              </p>
+          {showConservatoryHero && (
+            <div className="relative h-44 overflow-hidden sm:h-56">
+              <img
+                src="/images/conservatory-hero.jpg"
+                alt={`${event.venueName} private dining conservatory`}
+                className="h-full w-full object-cover"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-[#111110]/80 via-[#111110]/20 to-transparent"
+              />
+              <div className="absolute right-6 bottom-4 left-6 sm:right-8 sm:left-8">
+                <p className="font-mono text-[11px] font-medium tracking-wider text-white/95 uppercase">
+                  {event.venueName} · {event.beoNumber}
+                </p>
+              </div>
             </div>
-          </div>
+          )}
 
           <div className="p-6 sm:p-8">
           <p className="text-xs font-semibold tracking-wider text-[#1B4D3E] uppercase">
@@ -356,52 +365,46 @@ export function ClientPortalClient({
           </div>
 
           {isLocked && (
-            <div className="mt-6 flex items-start gap-3 rounded-xl border border-[#1B4D3E]/25 bg-[#1B4D3E]/10 p-4 text-sm text-[#1B4D3E]">
-              <Lock className="mt-0.5 h-5 w-5 shrink-0" />
-              <div>
-                <p className="font-semibold">
-                  Final BEO Approved &amp; Locked
-                </p>
-                <p
-                  suppressHydrationWarning
-                  className="mt-0.5 text-xs text-[#1B4D3E]/90"
-                >
-                  {event.approvedBy ? (
-                    <>
-                      Signed off by <strong>{event.approvedBy}</strong>
-                    </>
-                  ) : (
-                    <>Confirmed and locked</>
-                  )}
-                  {event.approvedAt
-                    ? ` on ${new Date(event.approvedAt).toLocaleString("en-US", {
-                        month: "short",
-                        day: "numeric",
-                        year: "numeric",
-                        hour: "numeric",
-                        minute: "2-digit",
-                      })}`
-                    : ""}
-                  . Our kitchen and banquet teams are preparing from this confirmed sheet.
-                </p>
+            <div className="mt-6 flex flex-col gap-3 rounded-xl border border-[#1B4D3E]/25 bg-[#1B4D3E]/10 p-4 text-sm text-[#1B4D3E] sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-start gap-3">
+                <Lock className="mt-0.5 h-5 w-5 shrink-0" />
+                <div>
+                  <p className="font-semibold">
+                    Final Event Order Approved &amp; Locked
+                  </p>
+                  <p
+                    suppressHydrationWarning
+                    className="mt-0.5 text-xs text-[#1B4D3E]/90"
+                  >
+                    {event.approvedBy ? (
+                      <>
+                        Signed off by <strong>{event.approvedBy}</strong>
+                      </>
+                    ) : (
+                      <>Confirmed and locked</>
+                    )}
+                    {event.approvedAt
+                      ? ` on ${new Date(event.approvedAt).toLocaleString("en-US", {
+                          month: "short",
+                          day: "numeric",
+                          year: "numeric",
+                          hour: "numeric",
+                          minute: "2-digit",
+                        })}`
+                      : ""}
+                    . Our kitchen and banquet teams are preparing from this confirmed sheet.
+                  </p>
+                </div>
               </div>
-            </div>
-          )}
-
-          {feedback && (
-            <div
-              className={`mt-5 flex items-start gap-2.5 rounded-xl border px-4 py-3 text-sm ${
-                feedback.type === "success"
-                  ? "border-[#1B4D3E]/30 bg-[#1B4D3E]/10 text-[#1B4D3E]"
-                  : "border-red-200 bg-red-50 text-red-800"
-              }`}
-            >
-              {feedback.type === "success" ? (
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
-              ) : (
-                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-              )}
-              <span>{feedback.text}</span>
+              <button
+                type="button"
+                onClick={() => setEditUnlocked((prev) => !prev)}
+                className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-lg border border-[#1B4D3E]/30 bg-white px-3.5 py-1.5 text-xs font-medium text-[#1B4D3E] hover:bg-stone-50"
+              >
+                {editUnlocked
+                  ? "Cancel revision editing"
+                  : "Need a change? Unlock to request a revision"}
+              </button>
             </div>
           )}
           </div>
@@ -424,11 +427,12 @@ export function ClientPortalClient({
                 type="number"
                 inputMode="numeric"
                 min={1}
+                disabled={inputsDisabled}
                 value={guaranteedGuests}
                 onChange={(e) =>
                   setGuaranteedGuests(Math.max(1, Number(e.target.value) || 1))
                 }
-                className="w-28 rounded-xl border border-black/[0.08] bg-[#FAF8F4] px-4 py-2.5 text-center text-lg font-semibold tabular-nums focus:border-[#1B4D3E] focus:outline-none"
+                className="w-28 rounded-xl border border-black/[0.08] bg-[#FAF8F4] px-4 py-2.5 text-center text-lg font-semibold tabular-nums focus:border-[#1B4D3E] focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
               />
               <span className="text-sm text-stone-500">guests</span>
             </div>
@@ -460,8 +464,9 @@ export function ClientPortalClient({
                         <button
                           key={opt.id}
                           type="button"
+                          disabled={inputsDisabled}
                           onClick={() => toggleMenu(opt.id)}
-                          className={`flex w-full items-start justify-between gap-4 rounded-xl border p-4 text-left transition ${
+                          className={`flex w-full items-start justify-between gap-4 rounded-xl border p-4 text-left transition disabled:cursor-not-allowed disabled:opacity-70 ${
                             active
                               ? "border-[#1B4D3E] bg-[#1B4D3E]/[0.04] ring-1 ring-[#1B4D3E]/20"
                               : "border-black/[0.08] bg-white hover:border-stone-300"
@@ -551,6 +556,9 @@ export function ClientPortalClient({
                 <p className="font-display text-2xl font-medium text-[#141413] tabular-nums">
                   {formatCurrency(totals.estimatedTotal, event.currency)}
                 </p>
+                <p className="mt-0.5 text-[11px] text-stone-500">
+                  Excludes applicable local taxes &amp; service charges.
+                </p>
               </div>
             </div>
             {layout.rentalLines.length > 0 && (
@@ -609,8 +617,9 @@ export function ClientPortalClient({
             </div>
             <button
               type="button"
+              disabled={inputsDisabled}
               onClick={addAllergy}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-black/[0.08] bg-stone-50 px-3 py-1.5 text-xs font-medium text-[#141413] hover:bg-stone-100"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-black/[0.08] bg-stone-50 px-3 py-1.5 text-xs font-medium text-[#141413] hover:bg-stone-100 disabled:cursor-not-allowed disabled:opacity-60"
             >
               <Plus className="h-3.5 w-3.5" />
               Add Allergy / Diet
@@ -636,20 +645,22 @@ export function ClientPortalClient({
                     <div className="grid flex-1 grid-cols-1 gap-2 sm:grid-cols-12">
                       <input
                         value={d.restriction}
+                        disabled={inputsDisabled}
                         onChange={(e) =>
                           updateAllergy(d.id, { restriction: e.target.value })
                         }
                         placeholder="e.g., Nut Allergy, Celiac, Vegan"
-                        className="rounded-lg border border-black/[0.08] bg-white px-2.5 py-1.5 text-sm font-medium sm:col-span-5 focus:border-[#1B4D3E] focus:outline-none"
+                        className="rounded-lg border border-black/[0.08] bg-white px-2.5 py-1.5 text-sm font-medium sm:col-span-5 focus:border-[#1B4D3E] focus:outline-none disabled:cursor-not-allowed disabled:opacity-65"
                       />
                       <select
                         value={d.severity}
+                        disabled={inputsDisabled}
                         onChange={(e) =>
                           updateAllergy(d.id, {
                             severity: e.target.value as DietarySeverity,
                           })
                         }
-                        className="rounded-lg border border-black/[0.08] bg-white px-2 py-1.5 text-xs sm:col-span-3 focus:border-[#1B4D3E] focus:outline-none"
+                        className="rounded-lg border border-black/[0.08] bg-white px-2 py-1.5 text-xs sm:col-span-3 focus:border-[#1B4D3E] focus:outline-none disabled:cursor-not-allowed disabled:opacity-65"
                       >
                         <option value="allergy_severe">Severe Allergy</option>
                         <option value="intolerance">Intolerance</option>
@@ -657,39 +668,44 @@ export function ClientPortalClient({
                       </select>
                       <input
                         type="number"
+                        inputMode="numeric"
                         min={1}
+                        disabled={inputsDisabled}
                         value={d.count}
                         onChange={(e) =>
                           updateAllergy(d.id, {
                             count: Math.max(1, Number(e.target.value) || 1),
                           })
                         }
-                        className="rounded-lg border border-black/[0.08] bg-white px-2.5 py-1.5 text-sm tabular-nums sm:col-span-2 focus:border-[#1B4D3E] focus:outline-none"
+                        className="rounded-lg border border-black/[0.08] bg-white px-2.5 py-1.5 text-sm tabular-nums sm:col-span-2 focus:border-[#1B4D3E] focus:outline-none disabled:cursor-not-allowed disabled:opacity-65"
                       />
                       <input
                         value={d.guestName || ""}
+                        disabled={inputsDisabled}
                         onChange={(e) =>
                           updateAllergy(d.id, { guestName: e.target.value })
                         }
                         placeholder="Name / Table"
-                        className="rounded-lg border border-black/[0.08] bg-white px-2.5 py-1.5 text-xs sm:col-span-2 focus:border-[#1B4D3E] focus:outline-none"
+                        className="rounded-lg border border-black/[0.08] bg-white px-2.5 py-1.5 text-xs sm:col-span-2 focus:border-[#1B4D3E] focus:outline-none disabled:cursor-not-allowed disabled:opacity-65"
                       />
                       <div className="flex items-center justify-between gap-2 sm:col-span-12">
                         <input
                           value={d.notes || ""}
+                          disabled={inputsDisabled}
                           onChange={(e) =>
                             updateAllergy(d.id, { notes: e.target.value })
                           }
                           placeholder="Optional details (e.g., strict cross-contact)"
-                          className="flex-1 rounded-lg border border-black/[0.08] bg-white px-2.5 py-1.5 text-xs text-stone-600 focus:border-[#1B4D3E] focus:outline-none"
+                          className="flex-1 rounded-lg border border-black/[0.08] bg-white px-2.5 py-1.5 text-xs text-stone-600 focus:border-[#1B4D3E] focus:outline-none disabled:cursor-not-allowed disabled:opacity-65"
                         />
                         <SeverityBadge severity={d.severity} />
                       </div>
                     </div>
                     <button
                       type="button"
+                      disabled={inputsDisabled}
                       onClick={() => removeAllergy(d.id)}
-                      className="rounded-lg p-1.5 text-stone-400 hover:bg-red-50 hover:text-red-600"
+                      className="rounded-lg p-1.5 text-stone-400 hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -747,10 +763,11 @@ export function ClientPortalClient({
               </label>
               <textarea
                 rows={3}
+                disabled={inputsDisabled}
                 value={clientNotes}
                 onChange={(e) => setClientNotes(e.target.value)}
                 placeholder="Any special requests, seating tweaks, or timing questions..."
-                className="mt-1 w-full rounded-xl border border-black/[0.08] bg-[#FAF8F4] px-3.5 py-2.5 text-sm focus:border-[#1B4D3E] focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-black/[0.08] bg-[#FAF8F4] px-3.5 py-2.5 text-sm focus:border-[#1B4D3E] focus:outline-none disabled:cursor-not-allowed disabled:opacity-65"
               />
             </div>
             <div>
@@ -758,32 +775,52 @@ export function ClientPortalClient({
                 Your Full Name (Sign-Off)
               </label>
               <input
+                disabled={inputsDisabled}
                 value={signerName}
                 onChange={(e) => setSignerName(e.target.value)}
                 placeholder="Enter your name"
-                className="mt-1 w-full rounded-xl border border-black/[0.08] bg-white px-3.5 py-2.5 text-sm focus:border-[#1B4D3E] focus:outline-none sm:max-w-sm"
+                className="mt-1 w-full rounded-xl border border-black/[0.08] bg-white px-3.5 py-2.5 text-sm focus:border-[#1B4D3E] focus:outline-none disabled:cursor-not-allowed disabled:opacity-65 sm:max-w-sm"
               />
             </div>
+
+            {feedback && (
+              <div
+                className={`flex items-start gap-2.5 rounded-xl border px-4 py-3 text-sm ${
+                  feedback.type === "success"
+                    ? "border-[#1B4D3E]/30 bg-[#1B4D3E]/10 text-[#1B4D3E]"
+                    : "animate-shake border-red-200 bg-red-50 text-red-800"
+                }`}
+              >
+                {feedback.type === "success" ? (
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+                ) : (
+                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+                )}
+                <span>{feedback.text}</span>
+              </div>
+            )}
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <button
                 type="button"
-                disabled={submitting !== null}
+                disabled={submitting !== null || inputsDisabled}
                 onClick={() => submitAction("approve")}
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#1B4D3E] px-6 py-3 text-sm font-medium text-white hover:bg-[#153d31] disabled:opacity-60"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#1B4D3E] px-6 py-3 text-sm font-medium text-white hover:bg-[#153d31] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <CheckCircle2 className="h-4 w-4" />
                 {submitting === "approve"
                   ? "Locking..."
-                  : isLocked
-                    ? "Re-Confirm & Lock BEO"
-                    : "Approve & Lock Final BEO"}
+                  : isLocked && !editUnlocked
+                    ? "Approved & Locked"
+                    : isLocked
+                      ? "Re-Confirm & Lock Order"
+                      : "Approve & Lock Final Order"}
               </button>
               <button
                 type="button"
-                disabled={submitting !== null}
+                disabled={submitting !== null || inputsDisabled}
                 onClick={() => submitAction("request_changes")}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-black/[0.08] bg-white px-5 py-3 text-sm font-medium text-[#141413] transition hover:bg-stone-50 disabled:opacity-60"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-black/[0.08] bg-white px-5 py-3 text-sm font-medium text-[#141413] transition hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {submitting === "request_changes"
                   ? "Sending..."
@@ -791,9 +828,9 @@ export function ClientPortalClient({
               </button>
               <button
                 type="button"
-                disabled={submitting !== null}
+                disabled={submitting !== null || inputsDisabled}
                 onClick={() => submitAction("save_selections")}
-                className="text-xs font-medium text-stone-600 underline-offset-4 hover:text-[#141413] hover:underline"
+                className="text-xs font-medium text-stone-600 underline-offset-4 hover:text-[#141413] hover:underline disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Save draft only
               </button>
@@ -808,11 +845,11 @@ export function ClientPortalClient({
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <h2 className="flex items-center gap-2 font-display text-2xl font-medium text-[#141413]">
-                    <CreditCard className="h-5 w-5 text-[#635BFF]" />
+                    <CreditCard className="h-5 w-5 text-[#141413]" />
                     Optional Room Deposit Hold
                   </h2>
-                  <span className="rounded-full border border-[#635BFF]/25 bg-[#635BFF]/10 px-2.5 py-0.5 text-[10px] font-semibold text-[#635BFF] uppercase">
-                    {stripeConfigured ? "Stripe Checkout" : "Stripe Test Mode"}
+                  <span className="rounded-full border border-black/[0.1] bg-stone-100 px-2.5 py-0.5 text-[10px] font-medium text-stone-700">
+                    {stripeConfigured ? "Powered by Stripe" : "Preview mode"}
                   </span>
                 </div>
                 <p className="mt-1 text-xs text-stone-500">
@@ -874,7 +911,7 @@ export function ClientPortalClient({
                   type="button"
                   disabled={depositBusy}
                   onClick={handleDepositClick}
-                  className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-[#635BFF] px-5 py-3 text-sm font-medium text-white hover:bg-[#5047e5] disabled:opacity-60"
+                  className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-[#111110] px-5 py-3 text-sm font-medium text-white hover:bg-stone-800 disabled:opacity-60"
                 >
                   <CreditCard className="h-4 w-4" />
                   {depositBusy
@@ -886,20 +923,15 @@ export function ClientPortalClient({
           </section>
         )}
 
-        {/* Subtle footer + quick jump to Kitchen Run-Sheet */}
-        <footer className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-black/[0.08] pt-6 text-xs text-stone-500 sm:flex-row">
-          <span>
-            Live Event Sheet powered by{" "}
-            <Link href="/" className="font-semibold text-[#141413] hover:underline">
-              TableSheet
-            </Link>
-          </span>
+        {/* Subtle client-safe footer */}
+        <footer className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-black/[0.08] pt-6 text-xs text-stone-600 sm:flex-row">
+          <span>Live Event Sheet · Powered by TableSheet</span>
           <Link
             href={`/e/${event.slug}/runsheet`}
-            className="inline-flex items-center gap-1 font-medium text-stone-600 hover:text-[#141413]"
+            className="inline-flex items-center gap-1 text-stone-500 hover:text-[#141413]"
           >
             <ChefHat className="h-3.5 w-3.5" />
-            View Kitchen Run-Sheet
+            Venue staff run-sheet
           </Link>
         </footer>
       </main>
@@ -914,15 +946,15 @@ export function ClientPortalClient({
             className="animate-modal-in max-h-[90dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-black/[0.08] bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between bg-[#0A2540] px-6 py-4 text-white">
+            <div className="flex items-center justify-between bg-[#111110] px-6 py-4 text-white">
               <div className="flex items-center gap-2">
-                <CreditCard className="h-5 w-5 text-[#635BFF]" />
+                <CreditCard className="h-5 w-5 text-stone-300" />
                 <div>
                   <p className="text-sm font-semibold leading-none">
-                    Stripe Checkout
+                    Deposit Hold Preview
                   </p>
-                  <p className="mt-0.5 text-[10px] font-medium tracking-wider text-amber-300 uppercase">
-                    Test Mode · No Real Charge
+                  <p className="mt-0.5 text-[10px] font-medium tracking-wider text-stone-300 uppercase">
+                    Preview mode · No charge
                   </p>
                 </div>
               </div>
@@ -963,19 +995,15 @@ export function ClientPortalClient({
                 </div>
               </div>
 
-              <p className="text-[11px] leading-relaxed text-stone-500">
-                Simulated payment for evaluation. Add{" "}
-                <code className="rounded bg-stone-100 px-1 py-0.5 font-mono text-[10px]">
-                  STRIPE_SECRET_KEY
-                </code>{" "}
-                to enable live Stripe Checkout redirects.
+              <p className="text-[11px] leading-relaxed text-stone-600">
+                Preview mode — no card is charged. Live venues process deposits via Stripe (Cards &amp; PayNow) or Razorpay/UPI.
               </p>
 
               <button
                 type="button"
                 disabled={depositBusy}
                 onClick={confirmDemoDeposit}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#635BFF] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#5047e5] disabled:opacity-60"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#1B4D3E] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#153d31] disabled:opacity-60"
               >
                 <ShieldCheck className="h-4 w-4" />
                 {depositBusy

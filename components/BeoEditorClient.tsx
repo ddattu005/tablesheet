@@ -478,7 +478,7 @@ export function BeoEditorClient({
                   Room Layout — Floor Plan
                 </h2>
                 <p className="text-xs text-stone-500">
-                  Social Tables draws the room. TableSheet turns the room into the numbers — drag items to reprice rentals, check covers, and flag allergy tables.
+                  Drag tables to update seat count, rental pricing, and allergy flags.
                 </p>
               </div>
             </div>
