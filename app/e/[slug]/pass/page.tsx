@@ -49,65 +49,79 @@ export default async function LiveEventPassPage({
     : `${event.clientName}${event.clientCompany ? ` · ${event.clientCompany}` : ""}`;
 
   return (
-    <div className="min-h-dvh bg-[#ECEAE4] px-4 py-8 sm:py-12">
+    <div className="min-h-dvh bg-[#ECE8E0] px-4 py-8 sm:py-12">
       <div className="animate-fade-up mx-auto w-full max-w-md overflow-hidden rounded-[24px] border border-black/[0.1] bg-white shadow-xl">
-        {/* Card Top — Matte Dark Hospitality Pass Header (zero glow) */}
-        <div className="bg-[#111110] px-6 pt-6 pb-7 text-white">
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/[0.08] text-stone-200 ring-1 ring-white/[0.12]">
-                <UtensilsCrossed className="h-4 w-4" />
+        {/* Card Top — Matte Dark Hospitality Pass Header with Editorial Venue Texture */}
+        <div className="relative overflow-hidden bg-[#111110] px-6 pt-6 pb-7 text-white">
+          <img
+            src="/images/conservatory-hero.jpg"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#111110]/70 via-[#111110]/85 to-[#111110]"
+          />
+
+          <div className="relative z-10">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/[0.1] text-stone-100 ring-1 ring-white/[0.16]">
+                  <UtensilsCrossed className="h-4 w-4" />
+                </div>
+                <div>
+                  <p className="font-display text-sm font-medium leading-tight">
+                    {event.venueName}
+                  </p>
+                  <p className="font-mono text-[10px] tracking-wider text-stone-300">
+                    {event.beoNumber}
+                  </p>
+                </div>
               </div>
-              <div>
-                <p className="font-display text-sm font-medium leading-tight">
-                  {event.venueName}
-                </p>
-                <p className="font-mono text-[10px] tracking-wider text-stone-400">
-                  {event.beoNumber}
-                </p>
-              </div>
+
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.16] bg-[#111110]/70 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-emerald-300 backdrop-blur-[2px]">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                LIVE PASS
+              </span>
             </div>
 
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.14] bg-white/[0.06] px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-emerald-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              LIVE PASS
-            </span>
-          </div>
+            <div className="mt-5 flex flex-wrap items-center gap-2">
+              <StatusBadge status={event.status} compact dark />
+              {isDepositHeld && (
+                <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-emerald-200">
+                  <ShieldCheck className="h-3.5 w-3.5" />
+                  Deposit held
+                </span>
+              )}
+            </div>
 
-          <div className="mt-5 flex flex-wrap items-center gap-2">
-            <StatusBadge status={event.status} compact dark />
-            {isDepositHeld && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-emerald-200">
-                <ShieldCheck className="h-3.5 w-3.5" />
-                Deposit held
-              </span>
-            )}
-          </div>
+            <h1 className="mt-4 font-display text-3xl leading-[1.08] font-medium tracking-[-0.02em] text-white sm:text-[34px]">
+              {event.eventName}
+            </h1>
 
-          <h1 className="mt-4 font-display text-3xl leading-[1.08] font-medium tracking-[-0.02em] text-white sm:text-[34px]">
-            {event.eventName}
-          </h1>
-
-          {/* Customized Pass Holder Strip */}
-          <div className="mt-5 rounded-lg border border-white/[0.12] bg-white/[0.05] px-4 py-3">
-            <p className="text-[11px] font-medium text-stone-400">
-              Event Pass issued for
-            </p>
-            <p className="mt-0.5 text-base font-semibold text-white">
-              {passHolderName}
-            </p>
+            {/* Customized Pass Holder Strip */}
+            <div className="mt-5 rounded-lg border border-white/[0.14] bg-[#111110]/55 px-4 py-3 backdrop-blur-[2px]">
+              <div className="mb-2 h-0.5 w-10 rounded-full bg-[#C26D2D]" />
+              <p className="text-[11px] font-medium text-stone-300">
+                Event Pass issued for
+              </p>
+              <p className="mt-0.5 text-base font-semibold text-white">
+                {passHolderName}
+              </p>
+            </div>
           </div>
         </div>
 
         {/* Perforated Ticket Divider */}
-        <div className="relative flex items-center bg-[#FAF9F7]">
-          <span className="absolute -left-3 h-6 w-6 rounded-full border border-black/[0.08] bg-[#ECEAE4]" />
+        <div className="relative flex items-center bg-[#FAF8F4]">
+          <span className="absolute -left-3 h-6 w-6 rounded-full border border-black/[0.08] bg-[#ECE8E0]" />
           <div className="w-full border-t border-dashed border-black/[0.18]" />
-          <span className="absolute -right-3 h-6 w-6 rounded-full border border-black/[0.08] bg-[#ECEAE4]" />
+          <span className="absolute -right-3 h-6 w-6 rounded-full border border-black/[0.08] bg-[#ECE8E0]" />
         </div>
 
         {/* Card Body — Flighty-Grade Scannable Numbers */}
-        <div className="space-y-5 bg-[#FAF9F7] px-6 py-6">
+        <div className="space-y-5 bg-[#FAF8F4] px-6 py-6">
           <div className="grid grid-cols-2 divide-x divide-black/[0.07] border-b border-black/[0.08] pb-5">
             <div className="pr-4">
               <p className="text-[11px] text-stone-500">Covers</p>

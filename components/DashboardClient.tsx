@@ -172,12 +172,15 @@ export function DashboardClient({
   return (
     <main className="animate-fade-up mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       {/* Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-sm text-stone-500">
-            The Conservatory House, Hyderabad
-          </p>
-          <h1 className="mt-1 font-display text-4xl leading-[1.06] font-medium tracking-[-0.02em] text-[#141413] sm:text-5xl">
+          <div className="flex items-center gap-2">
+            <span className="h-0.5 w-6 rounded-full bg-[#C26D2D]" />
+            <p className="text-sm font-medium text-stone-600">
+              The Conservatory House, Hyderabad
+            </p>
+          </div>
+          <h1 className="mt-1.5 font-display text-4xl leading-[1.06] font-medium tracking-[-0.02em] text-[#141413] sm:text-5xl">
             Banquet event orders
           </h1>
           <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-stone-600">
@@ -185,13 +188,33 @@ export function DashboardClient({
           </p>
         </div>
 
-        <button
-          onClick={() => setShowNew(true)}
-          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-black/[0.1] bg-white px-4 py-2.5 text-sm font-medium text-[#141413] hover:bg-stone-50"
-        >
-          <Plus className="h-4 w-4" />
-          New event BEO
-        </button>
+        <div className="flex shrink-0 flex-col gap-3 sm:items-end">
+          <div className="relative h-36 w-full overflow-hidden rounded-xl border border-black/[0.08] sm:h-28 sm:w-64 lg:h-32 lg:w-72">
+            <img
+              src="/images/conservatory-hero.jpg"
+              alt="The Conservatory House private dining conservatory"
+              className="h-full w-full object-cover"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-[#111110]/80 via-[#111110]/15 to-transparent"
+            />
+            <div className="absolute right-3 bottom-2.5 left-3">
+              <div className="mb-1 h-0.5 w-6 rounded-full bg-[#C26D2D]" />
+              <p className="truncate text-[11px] font-medium tracking-wide text-white/95">
+                The Conservatory House · Hyderabad
+              </p>
+            </div>
+          </div>
+
+          <button
+            onClick={() => setShowNew(true)}
+            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-black/[0.1] bg-white px-4 py-2.5 text-sm font-medium text-[#141413] hover:bg-stone-50"
+          >
+            <Plus className="h-4 w-4" />
+            New event BEO
+          </button>
+        </div>
       </div>
 
       {/* Editorial Hairline KPI Strip (Flat — no boxed card soup) */}

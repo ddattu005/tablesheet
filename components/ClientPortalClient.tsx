@@ -285,7 +285,7 @@ export function ClientPortalClient({
   }
 
   return (
-    <div className="min-h-dvh bg-[#FAF9F7]">
+    <div className="min-h-dvh bg-[#FAF8F4]">
       {/* Elegant Minimal Client Header */}
       <header className="border-b border-black/[0.08] bg-white">
         <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-4 sm:px-6">
@@ -310,7 +310,26 @@ export function ClientPortalClient({
 
       <main className="animate-fade-up mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
         {/* Hero Card */}
-        <div className="rounded-2xl border border-black/[0.08] bg-white p-6 sm:p-8">
+        <div className="overflow-hidden rounded-2xl border border-black/[0.08] bg-white">
+          <div className="relative h-44 overflow-hidden sm:h-56">
+            <img
+              src="/images/conservatory-hero.jpg"
+              alt={`${event.venueName} private dining conservatory`}
+              className="h-full w-full object-cover"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-[#111110]/85 via-[#111110]/25 to-transparent"
+            />
+            <div className="absolute right-6 bottom-4 left-6 sm:right-8 sm:left-8">
+              <div className="mb-2 h-0.5 w-8 rounded-full bg-[#C26D2D]" />
+              <p className="font-mono text-[11px] font-medium tracking-wider text-white/95 uppercase">
+                {event.venueName} · {event.beoNumber}
+              </p>
+            </div>
+          </div>
+
+          <div className="p-6 sm:p-8">
           <p className="text-xs font-semibold tracking-wider text-[#1B4D3E] uppercase">
             Prepared for {event.clientName}
             {event.clientCompany ? ` · ${event.clientCompany}` : ""}
@@ -379,6 +398,7 @@ export function ClientPortalClient({
               <span>{feedback.text}</span>
             </div>
           )}
+          </div>
         </div>
 
         {/* Step 1: Guaranteed Guest Count */}
@@ -402,7 +422,7 @@ export function ClientPortalClient({
                 onChange={(e) =>
                   setGuaranteedGuests(Math.max(1, Number(e.target.value) || 1))
                 }
-                className="w-28 rounded-xl border border-black/[0.08] bg-[#FAF9F7] px-4 py-2.5 text-center text-lg font-semibold tabular-nums focus:border-[#1B4D3E] focus:outline-none"
+                className="w-28 rounded-xl border border-black/[0.08] bg-[#FAF8F4] px-4 py-2.5 text-center text-lg font-semibold tabular-nums focus:border-[#1B4D3E] focus:outline-none"
               />
               <span className="text-sm text-stone-500">guests</span>
             </div>
@@ -490,7 +510,7 @@ export function ClientPortalClient({
           </div>
 
           {/* Live Summary */}
-          <div className="mt-6 rounded-xl border border-black/[0.08] bg-[#FAF9F7] p-4">
+          <div className="mt-6 rounded-xl border border-black/[0.08] bg-[#FAF8F4] p-4">
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
               <div className="text-xs text-stone-600">
                 <span className="font-semibold text-[#141413]">
@@ -680,7 +700,7 @@ export function ClientPortalClient({
             Event Schedule &amp; Setup
           </h2>
           {event.roomSetup && (
-            <p className="mt-2 rounded-lg bg-[#FAF9F7] p-3 text-xs leading-relaxed text-stone-700">
+            <p className="mt-2 rounded-lg bg-[#FAF8F4] p-3 text-xs leading-relaxed text-stone-700">
               <strong className="text-[#141413]">Room Setup:</strong>{" "}
               {event.roomSetup}
             </p>
@@ -724,7 +744,7 @@ export function ClientPortalClient({
                 value={clientNotes}
                 onChange={(e) => setClientNotes(e.target.value)}
                 placeholder="Any special requests, seating tweaks, or timing questions..."
-                className="mt-1 w-full rounded-xl border border-black/[0.08] bg-[#FAF9F7] px-3.5 py-2.5 text-sm focus:border-[#1B4D3E] focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-black/[0.08] bg-[#FAF8F4] px-3.5 py-2.5 text-sm focus:border-[#1B4D3E] focus:outline-none"
               />
             </div>
             <div>
@@ -910,7 +930,7 @@ export function ClientPortalClient({
             </div>
 
             <div className="space-y-4 p-6">
-              <div className="rounded-xl border border-black/[0.08] bg-[#FAF9F7] p-4">
+              <div className="rounded-xl border border-black/[0.08] bg-[#FAF8F4] p-4">
                 <p className="text-xs text-stone-500">
                   {event.venueName} · {event.beoNumber}
                 </p>
