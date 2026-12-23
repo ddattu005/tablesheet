@@ -94,7 +94,7 @@ export function McpConnectModal({
       onClick={onClose}
     >
       <div
-        className="max-h-[90dvh] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-2xl border border-black/[0.08] bg-white shadow-2xl"
+        className="animate-modal-in max-h-[90dvh] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-2xl border border-black/[0.08] bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between border-b border-black/[0.08] px-6 py-5">

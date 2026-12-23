@@ -178,6 +178,7 @@ export function FloorPlanSvg({
         return (
           <g
             key={item.id}
+            className={interactive ? "fp-item-interactive" : undefined}
             onPointerDown={
               onItemPointerDown ? (e) => onItemPointerDown(e, item) : undefined
             }

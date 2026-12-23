@@ -232,7 +232,7 @@ export function BeoEditorClient({
   }
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-8 pb-28 sm:px-6 lg:px-8">
+    <main className="animate-fade-up mx-auto max-w-7xl px-4 py-8 pb-28 sm:px-6 lg:px-8">
       {/* Top heading */}
       <div className="flex flex-col gap-4 border-b border-black/[0.08] pb-6 md:flex-row md:items-end md:justify-between">
         <div>

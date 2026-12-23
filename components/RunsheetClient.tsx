@@ -182,7 +182,7 @@ export function RunsheetClient({ event }: { event: BeoEvent }) {
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6">
+      <main className="animate-fade-up mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6">
         {/* SEVERE ALLERGY CALLOUT — Impossible to miss */}
         {severeAllergies.length > 0 && (
           <section className="print-break-inside-avoid rounded-2xl border-2 border-[#B91C1C] bg-[#B91C1C]/[0.06] p-5 sm:p-6">

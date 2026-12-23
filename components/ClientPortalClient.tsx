@@ -308,7 +308,7 @@ export function ClientPortalClient({
         </div>
       </header>
 
-      <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
+      <main className="animate-fade-up mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
         {/* Hero Card */}
         <div className="rounded-2xl border border-black/[0.08] bg-white p-6 sm:p-8">
           <p className="text-xs font-semibold tracking-wider text-[#1B4D3E] uppercase">
@@ -885,7 +885,7 @@ export function ClientPortalClient({
           onClick={() => setShowDepositModal(false)}
         >
           <div
-            className="max-h-[90dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-black/[0.08] bg-white shadow-2xl"
+            className="animate-modal-in max-h-[90dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-black/[0.08] bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between bg-[#0A2540] px-6 py-4 text-white">

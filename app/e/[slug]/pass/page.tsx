@@ -50,7 +50,7 @@ export default async function LiveEventPassPage({
 
   return (
     <div className="min-h-dvh bg-[#ECEAE4] px-4 py-8 sm:py-12">
-      <div className="mx-auto w-full max-w-md overflow-hidden rounded-[24px] border border-black/[0.1] bg-white shadow-xl">
+      <div className="animate-fade-up mx-auto w-full max-w-md overflow-hidden rounded-[24px] border border-black/[0.1] bg-white shadow-xl">
         {/* Card Top — Matte Dark Hospitality Pass Header (zero glow) */}
         <div className="bg-[#111110] px-6 pt-6 pb-7 text-white">
           <div className="flex items-center justify-between gap-3">
