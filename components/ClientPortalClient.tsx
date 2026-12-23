@@ -366,7 +366,13 @@ export function ClientPortalClient({
                   suppressHydrationWarning
                   className="mt-0.5 text-xs text-[#1B4D3E]/90"
                 >
-                  Signed off by <strong>{event.approvedBy}</strong>
+                  {event.approvedBy ? (
+                    <>
+                      Signed off by <strong>{event.approvedBy}</strong>
+                    </>
+                  ) : (
+                    <>Confirmed and locked</>
+                  )}
                   {event.approvedAt
                     ? ` on ${new Date(event.approvedAt).toLocaleString("en-US", {
                         month: "short",
